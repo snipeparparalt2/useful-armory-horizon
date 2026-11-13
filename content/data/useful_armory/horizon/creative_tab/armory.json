@@ -156,6 +156,9 @@
     "useful_armory:reaper_hood",
     "useful_armory:reaper_robe",
     "useful_armory:reaper_leggings",
-    "useful_armory:reaper_boots"
+    "useful_armory:reaper_boots",
+    "useful_armory:forge_warden_seal",
+    "useful_armory:reaper_seal",
+    "useful_armory:jailer_seal"
   ]
 }

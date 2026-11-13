@@ -170,5 +170,14 @@
   "item.useful_armory.reaper_hood": "Reaper's hood",
   "item.useful_armory.reaper_robe": "Reaper's robe",
   "item.useful_armory.reaper_leggings": "Reaper's leggings",
-  "item.useful_armory.reaper_boots": "Reaper's boots"
+  "item.useful_armory.reaper_boots": "Reaper's boots",
+  "entity.useful_armory.forge_warden": "Forge warden",
+  "entity.useful_armory.pigman_king": "Pigman king",
+  "entity.useful_armory.reaper": "Reaper",
+  "entity.useful_armory.citadel_jailer": "Citadel jailer",
+  "entity.useful_armory.shadow_knight": "Shadow knight",
+  "entity.useful_armory.soul_wraith": "Soul wraith",
+  "block.useful_armory.forge_warden_seal": "Forge warden's seal",
+  "block.useful_armory.reaper_seal": "Reaper's seal",
+  "block.useful_armory.jailer_seal": "Jailer's seal"
 }

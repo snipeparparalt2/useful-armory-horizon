@@ -207,6 +207,9 @@ Attack damage and speed are the modifiers on top of the player's base (1 damage,
 | Deepslate aquite ore | `deepslate_aquite_ore` | `minecraft:deepslate_iron_ore` | 2.8 |
 | Deepslate colosifite ore | `deepslate_colosifite_ore` | `minecraft:deepslate_iron_ore` | 3.5 |
 | Deepslate shadow ore | `deepslate_shadow_ore` | `minecraft:deepslate_iron_ore` | 3 |
+| Forge warden's seal | `forge_warden_seal` | `minecraft:bedrock` | -1 |
+| Jailer's seal | `jailer_seal` | `minecraft:bedrock` | -1 |
+| Reaper's seal | `reaper_seal` | `minecraft:bedrock` | -1 |
 | Shadow block | `shadowblock` | `minecraft:iron_block` | 2 |
 | Shadow ore | `shadowore` | `minecraft:iron_ore` | 1.5 |
 | Soul forge | `soul_forge` | `minecraft:white_glazed_terracotta` | 3.5 |

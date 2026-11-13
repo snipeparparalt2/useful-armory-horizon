@@ -389,7 +389,52 @@ MOBS = {
                      {"minecraft:max_health": 60.0, "minecraft:movement_speed": 0.25,
                       "minecraft:armor": 8.0, "minecraft:knockback_resistance": 0.6},
                      [("minecraft:iron_ingot", 2, 4, None), ("aquiteingot", 1, 1, 0.5)]),
+    # Batch C (0.1.7): three bosses, the jailer and the citadel's creatures, all zombie copies with
+    # no natural spawns. Armory Lib raises the bosses from their seals and the gilded altar, draws
+    # them, gives them boss bars and phases; the knight and the wraith come from the citadel's
+    # spawners. A drop whose name is a list is one of those items, picked evenly. The bosses'
+    # experience is Armory Lib's ("bosses" in armory_lib.json), not loot.
+    "forge_warden": ("Forge warden",
+                     {"minecraft:max_health": 200.0, "minecraft:movement_speed": 0.25,
+                      "minecraft:attack_damage": 12.0, "minecraft:armor": 10.0,
+                      "minecraft:knockback_resistance": 1.0, "minecraft:attack_knockback": 1.5,
+                      "minecraft:follow_range": 40.0},
+                     [("forge_hammer_head", 1, 1, None), (["swordpart1", "swordpart2", "swordpart3"], 1, 1, None),
+                      ("ultimatenugget", 3, 6, None), ("soul_jar_full", 1, 1, None)]),
+    "pigman_king": ("Pigman king",
+                    {"minecraft:max_health": 250.0, "minecraft:movement_speed": 0.25,
+                     "minecraft:attack_damage": 10.0, "minecraft:armor": 8.0,
+                     "minecraft:knockback_resistance": 0.8, "minecraft:follow_range": 40.0},
+                    [("pigmansword", 1, 1, None), ("emagma", 2, 4, None), ("soulednetherstar", 1, 1, None),
+                     ("soul_jar_full", 1, 1, None)]),
+    "reaper": ("Reaper",
+               {"minecraft:max_health": 300.0, "minecraft:movement_speed": 0.26,
+                "minecraft:attack_damage": 14.0, "minecraft:armor": 8.0,
+                "minecraft:knockback_resistance": 1.0, "minecraft:follow_range": 40.0},
+               [("reaperscyth", 1, 1, None), ("cracked_soul_gem", 1, 1, None), ("ultimateingot", 1, 1, None),
+                ("soul_jar_full", 1, 1, None),
+                (["reaper_hood", "reaper_robe", "reaper_leggings", "reaper_boots"], 1, 1, None),
+                ("phantom_blade", 1, 1, 0.25)]),
+    "citadel_jailer": ("Citadel jailer",
+                       {"minecraft:max_health": 80.0, "minecraft:movement_speed": 0.24,
+                        "minecraft:attack_damage": 8.0, "minecraft:armor": 6.0,
+                        "minecraft:knockback_resistance": 0.6, "minecraft:follow_range": 32.0},
+                       [("citadel_key", 1, 1, None), ("upgrade_tome", 1, 1, 0.25)]),
+    "shadow_knight": ("Shadow knight",
+                      {"minecraft:max_health": 40.0, "minecraft:movement_speed": 0.2,
+                       "minecraft:attack_damage": 7.0, "minecraft:armor": 8.0,
+                       "minecraft:knockback_resistance": 0.5},
+                      [("shadow_shard", 0, 2, None), ("minecraft:iron_nugget", 1, 3, None),
+                       ("shadowingot", 1, 1, 0.05)]),
+    "soul_wraith": ("Soul wraith",
+                    {"minecraft:max_health": 20.0, "minecraft:movement_speed": 0.35,
+                     "minecraft:attack_damage": 4.0, "minecraft:armor": 0.0},
+                    [("cracked_soul_gem", 1, 1, 0.02)]),
 }
+# Batch C items the other three agents make on their own branches tonight. Loot may name them before
+# they are in this tree; drop this set once the branches are merged, so the check covers them again.
+BATCH_C_ELSEWHERE = {"upgrade_tome", "citadel_key", "phantom_blade",
+                     "reaper_hood", "reaper_robe", "reaper_leggings", "reaper_boots"}
 # Mob types that copy another template than the zombie (Horizon allows the zombie, the villager
 # and the wandering trader).
 TEMPLATES = {"shadow_hound": "minecraft:wandering_trader", "armory_golem": "minecraft:wandering_trader"}
@@ -434,12 +479,14 @@ def loot_and_mobs(known_items):
                    {"template": TEMPLATES.get(mob, "minecraft:zombie"), "attributes": attributes})
         pools = []
         for name, lo, hi, chance in drops:
-            entry = item(name, 1)
-            check([entry])
-            del entry["weight"]
-            entry["functions"] = [{"function": "minecraft:set_count",
-                                   "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]
-            one = {"rolls": 1, "entries": [entry]}
+            entries = [item(n, 1) for n in (name if isinstance(name, list) else [name])]
+            check(entries)
+            for entry in entries:
+                if len(entries) == 1:
+                    del entry["weight"]
+                entry["functions"] = [{"function": "minecraft:set_count",
+                                       "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]
+            one = {"rolls": 1, "entries": entries}
             if chance:
                 one["conditions"] = [{"condition": "minecraft:random_chance", "chance": chance}]
             pools.append(one)
@@ -449,7 +496,10 @@ def loot_and_mobs(known_items):
         write_json(DATA / "neoforge/biome_modifier" / f"spawn_{name}.json", {
             "type": "neoforge:add_spawns", "biomes": biomes,
             "spawners": [{"type": f"{NS}:{mob}", "weight": weight, "minCount": lo, "maxCount": hi}]})
-    missing = sorted(used - known_items)
+    pending = sorted((used & BATCH_C_ELSEWHERE) - known_items)
+    if pending:
+        print(f"note: loot names Batch C items made on other branches, not in this tree yet: {pending}")
+    missing = sorted(used - known_items - BATCH_C_ELSEWHERE)
     assert not missing, f"loot names items the mod does not have: {missing}"
 
 
@@ -682,6 +732,8 @@ def main():
     import gen_batchc_souls  # noqa: E402  the phantom blade, shadow crown, reaper armour
     gen_batchc_souls.main()
     # ---- Batch C: creatures and bosses ----
+    import gen_batchc_creatures
+    gen_batchc_creatures.main()
     # ---- Batch C: citadel, door and map scrap ----
     for name, count in made.items():
         print(f"structure {name}: {count} blocks")

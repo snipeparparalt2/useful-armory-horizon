@@ -118,13 +118,70 @@ MOB_RULES = {
     "ember_brute": {"fire_proof": True, "ignite_seconds": 4},
     "lost_pigman": {"fire_proof": True},
     "tide_lurker": {"on_hit": [{"effect": "minecraft:slowness", "amplifier": 1, "ticks": 100}]},
+    # Batch C. The bosses' hits are in BOSSES below (Armory Lib hears them without a trait mod).
+    "pigman_king": {"fire_proof": True},
+    # Each hit takes 5 souls from the player's pool (the soul pool's own field, read by its section).
+    "soul_wraith": {"steal_souls": 5},
 }
 
-# Creatures drawn on another body than a zombie's: the rig and its size.
+# Creatures drawn on another body than a zombie's, or at another size: the rig and its size.
+# "hover" draws a creature that many blocks above the ground (Armory Lib's bosses section reads it).
 LOOKS = {
     "shadow_hound": {"rig": "wolf", "scale": 1.5},
     "armory_golem": {"rig": "humanoid", "scale": 1.3},
+    "forge_warden": {"rig": "humanoid", "scale": 1.5},
+    "pigman_king": {"rig": "humanoid", "scale": 1.5},
+    "reaper": {"scale": 1.8},
+    "citadel_jailer": {"rig": "humanoid", "scale": 1.2},
+    "shadow_knight": {"rig": "humanoid", "scale": 1.1},
+    "soul_wraith": {"hover": 0.35},
 }
+
+# Bosses (Batch C): a boss bar of their colour while a player is within 48 blocks, the music of the
+# fight (vanilla events), experience on top of the zombie template's 5, what its blows do to a player
+# ("on_hit", "ignite_seconds") and phases. A phase begins when the boss's health first falls to "below"
+# of its maximum: it calls "summon" once, moves "speed" faster (a share of its base speed), and its
+# blows do what the phase adds as well.
+BOSSES = {
+    "forge_warden": {"color": "red", "experience": 50, "music": "minecraft:music.overworld.deep_dark",
+                     "phases": [{"below": 0.5, "summon": {"kind": "tower_sentry", "count": 2},
+                                 "speed": 0.2, "ignite_seconds": 5}]},
+    "pigman_king": {"color": "yellow", "experience": 50, "music": "minecraft:music.nether.crimson_forest",
+                    "on_hit": [{"effect": "minecraft:slowness", "amplifier": 1, "ticks": 40}],
+                    "phases": [{"below": 0.5, "summon": {"kind": "lost_pigman", "count": 3}, "speed": 0.25}]},
+    "reaper": {"color": "purple", "experience": 100, "music": "minecraft:music.dragon",
+               "on_hit": [{"effect": "minecraft:wither", "amplifier": 0, "ticks": 60}],
+               "phases": [{"below": 0.66, "summon": {"kind": "shade", "count": 3}},
+                          {"below": 0.33, "speed": 0.3}]},
+    "citadel_jailer": {"color": "white", "experience": 20},
+}
+# Seal block -> the boss it holds. A player within 10 blocks raises it; the seal becomes plain stone.
+SEALS = {"forge_warden_seal": "forge_warden", "reaper_seal": "reaper", "jailer_seal": "citadel_jailer"}
+
+
+def bosses():
+    lang = json.loads((ROOT / "content/assets" / NS / "lang/en_us.json").read_text())
+    made = []
+    for mob, spec in BOSSES.items():
+        if mob not in MOBS:
+            raise SystemExit(f"no such creature: {mob}")
+        boss = {"kind": f"{NS}:{mob}", "name": lang[f"entity.{NS}.{mob}"], **json.loads(json.dumps(spec))}
+        for phase in boss.get("phases", []):
+            if "summon" in phase:
+                if phase["summon"]["kind"] not in MOBS:
+                    raise SystemExit(f"no such creature: {phase['summon']['kind']}")
+                phase["summon"]["kind"] = f"{NS}:{phase['summon']['kind']}"
+        made.append(boss)
+    return made
+
+
+def boss_triggers():
+    seals = [{"boss": f"{NS}:{boss}", "block": blocks(seal)[0], "radius": 10,
+              "becomes": "minecraft:chiseled_polished_blackstone"} for seal, boss in SEALS.items()]
+    # The gilded altar: a gold block on polished blackstone, used with a souled nether star.
+    altar = {"boss": f"{NS}:pigman_king", "block": "minecraft:gold_block",
+             "on": "minecraft:polished_blackstone", "use_item": ids("soulednetherstar")[0]}
+    return seals + [altar]
 
 # Copies of the wandering trader that follow and fight for a player, with a tame wolf's goals.
 COMPANIONS = {
@@ -306,6 +363,8 @@ def build():
         **__import__("gen_batchc_souls").armory_lib(
             [trinket(iid, spec[3]) for iid, spec in TRINKETS.items()], rules),
         # ---- Batch C: creatures and bosses ----
+        "bosses": bosses(),
+        "boss_triggers": boss_triggers(),
         # ---- Batch C: citadel, door and map scrap ----
     }
 

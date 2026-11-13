@@ -1,0 +1,23 @@
+{
+  "template": "minecraft:bedrock",
+  "properties": {
+    "hardness": -1.0,
+    "explosion_resistance": 3600000.0,
+    "light": 6,
+    "sounds": "minecraft:polished_blackstone"
+  },
+  "item": true,
+  "components": {
+    "minecraft:item_model": "useful_armory:jailer_seal",
+    "minecraft:item_name": {
+      "translate": "block.useful_armory.jailer_seal"
+    },
+    "minecraft:max_stack_size": 64,
+    "minecraft:rarity": "epic",
+    "minecraft:lore": [
+      {
+        "text": "Something waits beneath it. Come near, if you dare"
+      }
+    ]
+  }
+}
