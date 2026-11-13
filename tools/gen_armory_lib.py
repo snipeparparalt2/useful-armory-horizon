@@ -267,5 +267,5 @@ def build():
 
 if __name__ == "__main__":
     out = ROOT / "content/data" / NS / "armory_lib.json"
-    out.write_text(json.dumps(build(), indent=2) + "\n")
+    out.write_text(json.dumps(build(), indent=2) + "\n", newline="\n")
     print(out.relative_to(ROOT))

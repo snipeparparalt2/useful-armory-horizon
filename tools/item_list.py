@@ -52,7 +52,7 @@ def main():
         d = json.loads(p.read_text())
         out.append(f"| {name('block.useful_armory.' + p.stem)} | `{p.stem}` | `{d['template']}` | "
                    f"{num(d['properties'].get('hardness'))} |")
-    (ROOT / "docs" / "items.md").write_text("\n".join(out) + "\n")
+    (ROOT / "docs" / "items.md").write_text("\n".join(out) + "\n", newline="\n")
     print(f"docs/items.md: {len(rows)} items")
 
 

@@ -1943,7 +1943,7 @@ def build(root, hd_armor=True):
         img.save(p)
         mp = p + '.mcmeta'
         if rel in meta:
-            with open(mp, 'w') as f:
+            with open(mp, 'w', newline='\n') as f:
                 f.write(meta[rel])
         elif os.path.exists(mp):
             os.remove(mp)       # this sprite is no longer animated

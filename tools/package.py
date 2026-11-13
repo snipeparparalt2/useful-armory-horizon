@@ -44,6 +44,6 @@ if __name__ == "__main__":
     content_mod()
     packages = sorted(p for p in DIST.iterdir() if p.suffix == ".hmod")
     (DIST / "SHA256SUMS.txt").write_text(
-        "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in packages))
+        "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in packages), newline="\n")
 
 

@@ -848,7 +848,7 @@ def build(tex):
         os.makedirs(os.path.dirname(p), exist_ok=True)
         img.save(p)
         if rel in meta:
-            with open(p + '.mcmeta', 'w') as f:
+            with open(p + '.mcmeta', 'w', newline='\n') as f:
                 f.write(meta[rel])
     return out
 
