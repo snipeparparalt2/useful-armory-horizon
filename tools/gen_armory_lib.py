@@ -12,8 +12,12 @@ creatures and places still work.
 The format is in Armory Lib's README.
 """
 import json
+import sys
 import tomllib
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gen_phase4 import TRINKETS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 NS = "useful_armory"
@@ -27,6 +31,27 @@ def ids(*names):
     if missing:
         raise SystemExit(f"no such items: {missing}")
     return [f"{NS}:{n}" for n in names]
+
+
+def blocks(*names):
+    """Full ids of blocks that must exist."""
+    have = {p.stem for p in (ROOT / "content/data" / NS / "horizon/block").glob("*.json")}
+    missing = [n for n in names if n not in have]
+    if missing:
+        raise SystemExit(f"no such blocks: {missing}")
+    return [f"{NS}:{n}" for n in names]
+
+
+def trinket(iid, mods):
+    """One trinkets entry: the off-hand modifiers of gen_phase4.py, or the lapis ring's bonus."""
+    made = {"items": ids(iid)}
+    if mods:
+        made["modifiers"] = [{"attribute": m["type"], "amount": m["amount"],
+                              "operation": m["operation"]} for m in mods]
+    else:
+        made["experience_bonus"] = 0.25  # the lapis armour set's bonus
+    made["setting"] = "trinkets"
+    return made
 
 
 def ending(suffix):
@@ -162,7 +187,9 @@ def build():
             "description": "Glowing gear lights up the world; full armour sets give bonuses; "
                            "sneak to vein mine, dig 3 x 3 or fell trees; hoes harvest an area; "
                            "weapons have effects; shadow hounds and armory golems fight for you; "
-                           "gold chickens lay nuggets. Each part can be switched off here.",
+                           "gold chickens lay nuggets; trinkets in their own slots (G), backpacks, "
+                           "waystones, the recall charm and the soul jar. "
+                           "Each part can be switched off here.",
             "switches": [
                 {"key": "glow", "label": "Glow"},
                 {"key": "set_bonuses", "label": "Set bonuses"},
@@ -173,6 +200,10 @@ def build():
                 {"key": "weapon_effects", "label": "Weapon effects"},
                 {"key": "companions", "label": "Companions"},
                 {"key": "gold_chickens", "label": "Gold chickens"},
+                {"key": "backpacks", "label": "Backpacks"},
+                {"key": "soul_jar", "label": "Soul jar"},
+                {"key": "waystones", "label": "Waystones"},
+                {"key": "trinkets", "label": "Trinkets"},
             ],
         },
         "gear_lights": [{"items": items, "color": f"#{rgb:06x}", "setting": "glow"}
@@ -218,6 +249,19 @@ def build():
              "bonus_in": {"dimension": "minecraft:the_nether", "multiplier": 1.5}},
             {"items": ids("reaperscyth"), "setting": "weapon_effects", "heads": True},
         ],
+        "backpacks": [
+            {"items": ids("backpack_small"), "rows": 1, "setting": "backpacks"},
+            {"items": ids("backpack_medium"), "rows": 2, "setting": "backpacks"},
+            {"items": ids("backpack_large"), "rows": 3, "setting": "backpacks"},
+        ],
+        "soul_jars": [{"item": ids("soul_jar")[0], "full": ids("soul_jar_full")[0],
+                       "capacity": 50, "setting": "soul_jar"}],
+        "waystones": [{"blocks": blocks("waystone"), "cooldown_seconds": 60, "cost_levels": 0,
+                       "setting": "waystones"}],
+        "recall": [{"items": ids("recall_charm"), "cost_levels": 1, "cooldown_seconds": 120,
+                    "setting": "waystones"}],
+        "trinket_slots": {"slots": 3, "key": "key.keyboard.g", "setting": "trinkets"},
+        "trinkets": [trinket(iid, spec[3]) for iid, spec in TRINKETS.items()],
     }
 
 

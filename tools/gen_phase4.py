@@ -10,8 +10,8 @@ its own files and keys, so running it again changes nothing.
 
 What works from data alone:
 - Trinkets work **in the off hand** through vanilla attribute modifiers, and the tooltip shows
-  them. Working anywhere in the hotbar needs Armory Lib (see docs/HANDOFF.md). The lapis
-  ring's bonus experience needs it too.
+  them. With Armory Lib they also work in the three trinket slots (G), and the lapis ring's
+  bonus experience needs it.
 - The waystone and the soul forge are placeable, glowing, mineable blocks. Teleporting and
   upgrading need Armory Lib.
 - Backpacks, the recall charm, the golem core and the soul jars are craftable items whose use
@@ -47,16 +47,16 @@ TRINKETS = {
     "shadow_amulet": ("Shadow amulet", "Sneak more than twice as fast", "rare", [mod("sneaking_speed", 0.4)]),
     "ring_of_luck": ("Ring of luck", "The tarnished ring, made whole again", "rare", [mod("luck", 2.0)]),
 }
-HOLD = "Hold it in your off hand"
+HOLD = "Wear it in a trinket slot (G) or hold it in your off hand"
 
 # id: (name, lore, rarity, stack size)
 GEAR = {
     "backpack_small": ("Small backpack", "Carries 9 stacks", "common", 1),
     "backpack_medium": ("Backpack", "Carries 18 stacks", "uncommon", 1),
     "backpack_large": ("Large backpack", "Carries 27 stacks", "rare", 1),
-    "recall_charm": ("Recall charm", "Takes you back to your bed or a waystone you have found", "rare", 1),
+    "recall_charm": ("Recall charm", "Takes you to your bed, or the waystone you bind it to (sneak-use on one). Costs 1 level", "rare", 1),
     "golem_core": ("Golem core", "Wakes an armory golem that follows and guards you", "rare", 1),
-    "soul_jar": ("Soul jar", "Fills with the souls of what you slay", "uncommon", 1),
+    "soul_jar": ("Soul jar", "Fills with the souls of 50 creatures you slay. Keep it in your hotbar", "uncommon", 1),
     "soul_jar_full": ("Full soul jar", "Souls for the soul forge", "rare", 1),
 }
 
@@ -70,6 +70,11 @@ BLOCKS = {
                    "minecraft:polished_blackstone_bricks",
                    {"front": "soul_forge_front", "side": "soul_forge_side", "top": "soul_forge_top"},
                    {"front": "soul_forge_front_glow", "top": "soul_forge_top_glow"}, True),
+}
+
+# block id: lore lines on its item
+BLOCK_LORE = {
+    "waystone": ["Right-click to travel to the waystones you have found"],
 }
 
 I = f"{NS}:"
@@ -158,7 +163,9 @@ def block(bid, name, template, hardness, light, sounds, tex, glow, facing):
         "item": True,
         "components": {"minecraft:item_model": f"{NS}:{bid}",
                        "minecraft:item_name": {"translate": f"block.{NS}.{bid}"},
-                       "minecraft:max_stack_size": 64, "minecraft:rarity": "uncommon"}})
+                       "minecraft:max_stack_size": 64, "minecraft:rarity": "uncommon",
+                       **({"minecraft:lore": [{"text": line} for line in BLOCK_LORE[bid]]}
+                          if bid in BLOCK_LORE else {})}})
     write_json(DATA / "loot_table/blocks" / f"{bid}.json", {
         "type": "minecraft:block",
         "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"{NS}:{bid}"}],
