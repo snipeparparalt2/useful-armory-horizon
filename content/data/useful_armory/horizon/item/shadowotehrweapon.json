@@ -36,6 +36,9 @@
     ],
     "minecraft:lore": [
       {
+        "text": "Hold use 1 s, let go: thrust 6 blocks (5 souls)"
+      },
+      {
         "text": "One more block of reach"
       }
     ]

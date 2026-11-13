@@ -264,6 +264,10 @@ def build():
         "trinkets": [trinket(iid, spec[3]) for iid, spec in TRINKETS.items()],
         # ---- Batch C: soul forge and upgrades ----
         # ---- Batch C: soul pool and charged attacks ----
+        # The shadow crown joins `trinkets` (this replaces that list with it added); the soul
+        # pool, charged attacks, the phantom blade; `steal_souls` on the soul wraith's rule.
+        **__import__("gen_batchc_souls").armory_lib(
+            [trinket(iid, spec[3]) for iid, spec in TRINKETS.items()], rules),
         # ---- Batch C: creatures and bosses ----
         # ---- Batch C: citadel, door and map scrap ----
     }

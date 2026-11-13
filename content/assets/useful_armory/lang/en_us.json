@@ -163,5 +163,11 @@
   "block.useful_armory.waystone": "Waystone",
   "block.useful_armory.soul_forge": "Soul forge",
   "entity.useful_armory.shadow_hound": "Shadow hound",
-  "entity.useful_armory.armory_golem": "Armory golem"
+  "entity.useful_armory.armory_golem": "Armory golem",
+  "item.useful_armory.phantom_blade": "Phantom blade",
+  "item.useful_armory.shadow_crown": "Shadow crown",
+  "item.useful_armory.reaper_hood": "Reaper's hood",
+  "item.useful_armory.reaper_robe": "Reaper's robe",
+  "item.useful_armory.reaper_leggings": "Reaper's leggings",
+  "item.useful_armory.reaper_boots": "Reaper's boots"
 }

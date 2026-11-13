@@ -677,6 +677,8 @@ def main():
     loot_and_mobs(known)
     # ---- Batch C: soul forge and upgrades ----
     # ---- Batch C: soul pool and charged attacks ----
+    import gen_batchc_souls  # noqa: E402  the phantom blade, shadow crown, reaper armour
+    gen_batchc_souls.main()
     # ---- Batch C: creatures and bosses ----
     # ---- Batch C: citadel, door and map scrap ----
     for name, count in made.items():

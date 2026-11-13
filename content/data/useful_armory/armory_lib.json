@@ -691,6 +691,89 @@
         }
       ],
       "setting": "trinkets"
+    },
+    {
+      "items": [
+        "useful_armory:shadow_crown"
+      ],
+      "setting": "trinkets"
+    }
+  ],
+  "soul_pool": {
+    "max": 100,
+    "per_kill": 1,
+    "trinkets": [
+      {
+        "items": [
+          "useful_armory:shadow_crown"
+        ],
+        "max": 150,
+        "effects": [
+          "minecraft:night_vision"
+        ],
+        "setting": "trinkets"
+      }
+    ],
+    "sets": [
+      {
+        "pieces": [
+          "useful_armory:reaper_hood",
+          "useful_armory:reaper_robe",
+          "useful_armory:reaper_leggings",
+          "useful_armory:reaper_boots"
+        ],
+        "per_kill": 2,
+        "immune": [
+          "minecraft:wither"
+        ],
+        "setting": "set_bonuses"
+      }
+    ]
+  },
+  "charged_attacks": [
+    {
+      "items": [
+        "useful_armory:aquitegreatsword",
+        "useful_armory:colosifitegreatsword",
+        "useful_armory:emeraldgreatsword",
+        "useful_armory:lapisgreatsword",
+        "useful_armory:quartzgreatsword",
+        "useful_armory:shadowgreatsword"
+      ],
+      "attack": "slam",
+      "radius": 3,
+      "multiplier": 2,
+      "souls": 5,
+      "cooldown_seconds": 5,
+      "charge_seconds": 1,
+      "setting": "weapon_effects"
+    },
+    {
+      "items": [
+        "useful_armory:aquitehalbert",
+        "useful_armory:colosifitehalbert",
+        "useful_armory:emeraldhalbert",
+        "useful_armory:lapishalbert",
+        "useful_armory:quartzhalber",
+        "useful_armory:shadowotehrweapon"
+      ],
+      "attack": "thrust",
+      "length": 6,
+      "multiplier": 2,
+      "souls": 5,
+      "cooldown_seconds": 5,
+      "charge_seconds": 1,
+      "setting": "weapon_effects"
+    }
+  ],
+  "soul_weapons": [
+    {
+      "items": [
+        "useful_armory:phantom_blade"
+      ],
+      "souls": 1,
+      "bonus_damage": 4,
+      "setting": "weapon_effects"
     }
   ]
 }

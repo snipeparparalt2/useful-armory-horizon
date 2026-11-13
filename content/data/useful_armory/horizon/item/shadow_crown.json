@@ -1,0 +1,21 @@
+{
+  "template": "minecraft:iron_ingot",
+  "components": {
+    "minecraft:item_model": "useful_armory:shadow_crown",
+    "minecraft:item_name": {
+      "translate": "item.useful_armory.shadow_crown"
+    },
+    "!minecraft:cooking_fuel": {},
+    "!minecraft:repairable": {},
+    "minecraft:lore": [
+      {
+        "text": "Your soul pool holds 150, and you see in the dark"
+      },
+      {
+        "text": "Wear it in a trinket slot (G)"
+      }
+    ]
+  },
+  "max_stack_size": 1,
+  "rarity": "epic"
+}

@@ -1,0 +1,42 @@
+{
+  "template": "minecraft:iron_boots",
+  "components": {
+    "minecraft:item_model": "useful_armory:reaper_boots",
+    "minecraft:item_name": {
+      "translate": "item.useful_armory.reaper_boots"
+    },
+    "!minecraft:cooking_fuel": {},
+    "!minecraft:repairable": {},
+    "minecraft:lore": [
+      {
+        "text": "Full set: 2 souls a kill, and wither can't harm you"
+      }
+    ],
+    "minecraft:max_damage": 429,
+    "minecraft:enchantable": {
+      "value": 10
+    },
+    "minecraft:attribute_modifiers": [
+      {
+        "type": "minecraft:armor",
+        "amount": 3,
+        "id": "minecraft:armor.boots",
+        "operation": "add_value",
+        "slot": "feet"
+      },
+      {
+        "type": "minecraft:armor_toughness",
+        "amount": 2,
+        "id": "minecraft:armor.boots",
+        "operation": "add_value",
+        "slot": "feet"
+      }
+    ],
+    "minecraft:equippable": {
+      "slot": "feet",
+      "equip_sound": "minecraft:item.armor.equip_leather",
+      "asset_id": "useful_armory:reaper"
+    }
+  },
+  "rarity": "rare"
+}
