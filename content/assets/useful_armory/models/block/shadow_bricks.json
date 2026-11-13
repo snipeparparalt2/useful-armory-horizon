@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "useful_armory:block/shadow_bricks"
+  }
+}

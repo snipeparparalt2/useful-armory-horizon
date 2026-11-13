@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "useful_armory:block/soul_cage"
+    },
+    "hanging=true": {
+      "model": "useful_armory:block/soul_cage_hanging"
+    }
+  }
+}

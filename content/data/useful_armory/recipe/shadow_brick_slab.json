@@ -1,0 +1,14 @@
+{
+  "group": "useful_armory",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB"
+  ],
+  "key": {
+    "B": "useful_armory:shadow_bricks"
+  },
+  "result": {
+    "id": "useful_armory:shadow_brick_slab",
+    "count": 6
+  }
+}

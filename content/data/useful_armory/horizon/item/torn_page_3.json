@@ -1,0 +1,35 @@
+{
+  "template": "minecraft:iron_ingot",
+  "components": {
+    "minecraft:item_model": "useful_armory:torn_page_3",
+    "minecraft:item_name": {
+      "translate": "item.useful_armory.torn_page_3"
+    },
+    "!minecraft:cooking_fuel": {},
+    "!minecraft:repairable": {},
+    "minecraft:lore": [
+      {
+        "text": "The jailer holds the only key. It sleeps",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "in its chains among the cells and wakes",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "at the sound of a living heart.",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "Page 3 of 6",
+        "color": "dark_gray",
+        "italic": false
+      }
+    ]
+  },
+  "max_stack_size": 16,
+  "rarity": "uncommon"
+}

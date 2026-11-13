@@ -1,0 +1,25 @@
+{
+  "template": "minecraft:iron_ingot",
+  "components": {
+    "minecraft:item_model": "useful_armory:citadel_key",
+    "minecraft:item_name": {
+      "translate": "item.useful_armory.citadel_key"
+    },
+    "!minecraft:cooking_fuel": {},
+    "!minecraft:repairable": {},
+    "minecraft:lore": [
+      {
+        "text": "The shadow citadel's jailer kept it.",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "It opens the sealed gate.",
+        "color": "gray",
+        "italic": true
+      }
+    ]
+  },
+  "max_stack_size": 1,
+  "rarity": "rare"
+}

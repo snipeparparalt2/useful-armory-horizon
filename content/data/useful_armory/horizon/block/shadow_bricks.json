@@ -1,0 +1,17 @@
+{
+  "template": "minecraft:deepslate_bricks",
+  "properties": {
+    "hardness": 3.5,
+    "explosion_resistance": 6.0,
+    "sounds": "minecraft:deepslate_bricks"
+  },
+  "item": true,
+  "components": {
+    "minecraft:item_model": "useful_armory:shadow_bricks",
+    "minecraft:item_name": {
+      "translate": "block.useful_armory.shadow_bricks"
+    },
+    "minecraft:max_stack_size": 64,
+    "minecraft:rarity": "common"
+  }
+}

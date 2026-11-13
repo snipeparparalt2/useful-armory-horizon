@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "useful_armory:shadow_bricks",
+  "result": {
+    "id": "useful_armory:shadow_brick_wall",
+    "count": 1
+  }
+}

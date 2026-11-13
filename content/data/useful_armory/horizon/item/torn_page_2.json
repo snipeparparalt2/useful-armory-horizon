@@ -1,0 +1,35 @@
+{
+  "template": "minecraft:iron_ingot",
+  "components": {
+    "minecraft:item_model": "useful_armory:torn_page_2",
+    "minecraft:item_name": {
+      "translate": "item.useful_armory.torn_page_2"
+    },
+    "!minecraft:cooking_fuel": {},
+    "!minecraft:repairable": {},
+    "minecraft:lore": [
+      {
+        "text": "The Keeper grew fond of the toll. Souls",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "that should have gone on were kept in",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "cages, to light his halls.",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "Page 2 of 6",
+        "color": "dark_gray",
+        "italic": false
+      }
+    ]
+  },
+  "max_stack_size": 16,
+  "rarity": "uncommon"
+}

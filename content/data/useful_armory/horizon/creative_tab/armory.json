@@ -149,6 +149,26 @@
     "useful_armory:soul_jar",
     "useful_armory:soul_jar_full",
     "useful_armory:waystone",
-    "useful_armory:soul_forge"
+    "useful_armory:soul_forge",
+    "useful_armory:shadow_bricks",
+    "useful_armory:cracked_shadow_bricks",
+    "useful_armory:chiseled_shadow_bricks",
+    "useful_armory:mossy_shadow_bricks",
+    "useful_armory:shadow_brick_stairs",
+    "useful_armory:shadow_brick_slab",
+    "useful_armory:shadow_brick_wall",
+    "useful_armory:shadow_rune_bricks",
+    "useful_armory:shadow_rune_pillar",
+    "useful_armory:soul_cage",
+    "useful_armory:bone_pile",
+    "useful_armory:shackles",
+    "useful_armory:sealed_door",
+    "useful_armory:citadel_key",
+    "useful_armory:torn_page_1",
+    "useful_armory:torn_page_2",
+    "useful_armory:torn_page_3",
+    "useful_armory:torn_page_4",
+    "useful_armory:torn_page_5",
+    "useful_armory:torn_page_6"
   ]
 }
