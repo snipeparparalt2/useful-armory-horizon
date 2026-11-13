@@ -140,15 +140,43 @@
       "emissive": "useful_armory:entity/armory_golem/armory_golem_e"
     },
     {
+      "kind": "useful_armory:citadel_jailer",
+      "rig": "humanoid",
+      "texture": "useful_armory:entity/citadel_jailer/citadel_jailer",
+      "scale": 1.2,
+      "emissive": "useful_armory:entity/citadel_jailer/citadel_jailer_e"
+    },
+    {
       "kind": "useful_armory:ember_brute",
       "rig": "zombie",
       "texture": "useful_armory:entity/ember_brute/ember_brute",
       "emissive": "useful_armory:entity/ember_brute/ember_brute_e"
     },
     {
+      "kind": "useful_armory:forge_warden",
+      "rig": "humanoid",
+      "texture": "useful_armory:entity/forge_warden/forge_warden",
+      "scale": 1.5,
+      "emissive": "useful_armory:entity/forge_warden/forge_warden_e"
+    },
+    {
       "kind": "useful_armory:lost_pigman",
       "rig": "zombie",
       "texture": "useful_armory:entity/lost_pigman/lost_pigman"
+    },
+    {
+      "kind": "useful_armory:pigman_king",
+      "rig": "humanoid",
+      "texture": "useful_armory:entity/pigman_king/pigman_king",
+      "scale": 1.5,
+      "emissive": "useful_armory:entity/pigman_king/pigman_king_e"
+    },
+    {
+      "kind": "useful_armory:reaper",
+      "rig": "zombie",
+      "texture": "useful_armory:entity/reaper/reaper",
+      "scale": 1.8,
+      "emissive": "useful_armory:entity/reaper/reaper_e"
     },
     {
       "kind": "useful_armory:shade",
@@ -162,6 +190,20 @@
       "texture": "useful_armory:entity/shadow_hound/shadow_hound",
       "scale": 1.5,
       "emissive": "useful_armory:entity/shadow_hound/shadow_hound_e"
+    },
+    {
+      "kind": "useful_armory:shadow_knight",
+      "rig": "humanoid",
+      "texture": "useful_armory:entity/shadow_knight/shadow_knight",
+      "scale": 1.1,
+      "emissive": "useful_armory:entity/shadow_knight/shadow_knight_e"
+    },
+    {
+      "kind": "useful_armory:soul_wraith",
+      "rig": "zombie",
+      "texture": "useful_armory:entity/soul_wraith/soul_wraith",
+      "hover": 0.35,
+      "emissive": "useful_armory:entity/soul_wraith/soul_wraith_e"
     },
     {
       "kind": "useful_armory:tide_lurker",
@@ -184,11 +226,21 @@
   ],
   "mob_rules": [
     {
+      "kind": "useful_armory:citadel_jailer",
+      "no_conversion": true,
+      "no_sunburn": true
+    },
+    {
       "kind": "useful_armory:ember_brute",
       "no_conversion": true,
       "no_sunburn": true,
       "fire_proof": true,
       "ignite_seconds": 4
+    },
+    {
+      "kind": "useful_armory:forge_warden",
+      "no_conversion": true,
+      "no_sunburn": true
     },
     {
       "kind": "useful_armory:lost_pigman",
@@ -197,9 +249,45 @@
       "fire_proof": true
     },
     {
+      "kind": "useful_armory:pigman_king",
+      "no_conversion": true,
+      "no_sunburn": true,
+      "fire_proof": true,
+      "on_hit": [
+        {
+          "effect": "minecraft:slowness",
+          "amplifier": 1,
+          "ticks": 40
+        }
+      ]
+    },
+    {
+      "kind": "useful_armory:reaper",
+      "no_conversion": true,
+      "no_sunburn": true,
+      "on_hit": [
+        {
+          "effect": "minecraft:wither",
+          "amplifier": 0,
+          "ticks": 60
+        }
+      ]
+    },
+    {
       "kind": "useful_armory:shade",
       "no_conversion": true,
       "no_sunburn": true
+    },
+    {
+      "kind": "useful_armory:shadow_knight",
+      "no_conversion": true,
+      "no_sunburn": true
+    },
+    {
+      "kind": "useful_armory:soul_wraith",
+      "no_conversion": true,
+      "no_sunburn": true,
+      "steal_souls": 5
     },
     {
       "kind": "useful_armory:tide_lurker",
@@ -691,6 +779,95 @@
         }
       ],
       "setting": "trinkets"
+    }
+  ],
+  "bosses": [
+    {
+      "kind": "useful_armory:forge_warden",
+      "name": "Forge warden",
+      "color": "red",
+      "experience": 50,
+      "music": "minecraft:music.overworld.deep_dark",
+      "phases": [
+        {
+          "below": 0.5,
+          "summon": {
+            "kind": "useful_armory:tower_sentry",
+            "count": 2
+          },
+          "speed": 0.2,
+          "ignite_seconds": 5
+        }
+      ]
+    },
+    {
+      "kind": "useful_armory:pigman_king",
+      "name": "Pigman king",
+      "color": "yellow",
+      "experience": 50,
+      "music": "minecraft:music.nether.crimson_forest",
+      "phases": [
+        {
+          "below": 0.5,
+          "summon": {
+            "kind": "useful_armory:lost_pigman",
+            "count": 3
+          },
+          "speed": 0.25
+        }
+      ]
+    },
+    {
+      "kind": "useful_armory:reaper",
+      "name": "Reaper",
+      "color": "purple",
+      "experience": 100,
+      "music": "minecraft:music.dragon",
+      "phases": [
+        {
+          "below": 0.66,
+          "summon": {
+            "kind": "useful_armory:shade",
+            "count": 3
+          }
+        },
+        {
+          "below": 0.33,
+          "speed": 0.3
+        }
+      ]
+    },
+    {
+      "kind": "useful_armory:citadel_jailer",
+      "name": "Citadel jailer",
+      "color": "white",
+      "experience": 20
+    }
+  ],
+  "boss_triggers": [
+    {
+      "boss": "useful_armory:forge_warden",
+      "block": "useful_armory:forge_warden_seal",
+      "radius": 10,
+      "becomes": "minecraft:chiseled_polished_blackstone"
+    },
+    {
+      "boss": "useful_armory:reaper",
+      "block": "useful_armory:reaper_seal",
+      "radius": 10,
+      "becomes": "minecraft:chiseled_polished_blackstone"
+    },
+    {
+      "boss": "useful_armory:citadel_jailer",
+      "block": "useful_armory:jailer_seal",
+      "radius": 10,
+      "becomes": "minecraft:chiseled_polished_blackstone"
+    },
+    {
+      "boss": "useful_armory:pigman_king",
+      "block": "minecraft:gold_block",
+      "on": "minecraft:polished_blackstone",
+      "use_item": "useful_armory:soulednetherstar"
     }
   ]
 }
