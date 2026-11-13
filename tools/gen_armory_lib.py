@@ -262,6 +262,10 @@ def build():
                     "setting": "waystones"}],
         "trinket_slots": {"slots": 3, "key": "key.keyboard.g", "setting": "trinkets"},
         "trinkets": [trinket(iid, spec[3]) for iid, spec in TRINKETS.items()],
+        # ---- Batch C: soul forge and upgrades ----
+        # ---- Batch C: soul pool and charged attacks ----
+        # ---- Batch C: creatures and bosses ----
+        # ---- Batch C: citadel, door and map scrap ----
     }
 
 

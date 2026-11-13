@@ -301,6 +301,13 @@ named after its biome. Soul jars count `armory_lib:souls` and fill from melee ki
 a player's own action. Single player runs an integrated server, so all of it works there.
 
 ### Phase 5: souls, upgrades, bosses, the big dungeon
+**Planned with the owner 2026-11-13 as Batch C: `docs/design/batch-c.md`** holds his answers
+(costs, relics, numbers, the soul pool, bosses, the citadel and its extras), the defaults chosen
+for the rest, the shared ids, and who builds what. It overrides the older notes below.
+**This PC (2026-11-13):** checks run with the launcher's own Rust toolchain through
+`work/useful-armory-port/.batchc/` (see that file's "Checking"). The retexturing pass another
+agent made was never bundled to the PC or pushed; it is lost unless that chat still has it.
+
 Suggested soul forge menu, to declare in `data/useful_armory/horizon/menu/soul_forge.json`
 once the native block container exists: `{"slots": 4, "data_slots": 2, "results": [3]}`. Slot 0
 is the item, slot 1 the relic, slot 2 the full soul jar and slot 3 the result. The data slots

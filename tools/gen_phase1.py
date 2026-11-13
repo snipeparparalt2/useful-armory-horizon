@@ -675,6 +675,10 @@ def main():
     relics_and_ores()
     known = {p.stem for p in (DATA / "horizon/item").glob("*.json")} | {p.stem for p in (DATA / "horizon/block").glob("*.json")}
     loot_and_mobs(known)
+    # ---- Batch C: soul forge and upgrades ----
+    # ---- Batch C: soul pool and charged attacks ----
+    # ---- Batch C: creatures and bosses ----
+    # ---- Batch C: citadel, door and map scrap ----
     for name, count in made.items():
         print(f"structure {name}: {count} blocks")
     print(f"{len(RELICS)} relics, {len(DEEPSLATE_ORES)} deepslate ores, {len(MOBS)} mob types, "
