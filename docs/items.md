@@ -12,8 +12,8 @@ Attack damage and speed are the modifiers on top of the player's base (1 damage,
 | Aquite Chestplate | `aquitebody` |  |  | 7 | 1 | 416 |  | Full set: water breathing and faster swimming |
 | Aquite Boots | `aquiteboots` |  |  | 3 | 1 | 338 |  | Full set: water breathing and faster swimming |
 | Aquite dagger | `aquitedagger` | 4.5 | -3 |  |  | 800 |  | Double damage from behind |
-| Aquite greatsword | `aquitegreatsword` | 5.5 | -3.2 |  |  | 800 |  | Hits also hurt mobs next to the target |
-| Aquite halbert | `aquitehalbert` | 5.5 | -3 |  |  | 800 |  | One more block of reach |
+| Aquite greatsword | `aquitegreatsword` | 5.5 | -3.2 |  |  | 800 |  | Hold use 1 s, let go: slam all around (5 souls) / Hits also hurt mobs next to the target |
+| Aquite halbert | `aquitehalbert` | 5.5 | -3 |  |  | 800 |  | Hold use 1 s, let go: thrust 6 blocks (5 souls) / One more block of reach |
 | Aquite Helmet | `aquitehelmet` |  |  | 3 | 1 | 286 |  | Full set: water breathing and faster swimming |
 | Aquite hoe | `aquitehoe` | 0 | -3 |  |  | 800 | 6 | Harvests and replants grown crops 3 x 3 |
 | Aquite ingot | `aquiteingot` |  |  |  |  |  |  |  |
@@ -33,8 +33,8 @@ Attack damage and speed are the modifiers on top of the player's base (1 damage,
 | Colosifite Leggings | `colosifitearmorlegs` |  |  | 6 | 1.5 | 450 |  | Full set: fire resistance |
 | Colosifite axe | `colosifiteaxe` | 4 | -3 |  |  | 500 | 6 |  |
 | Colosifite dagger | `colosifitedagger` | 4 | -2.5 |  |  | 100 |  | Double damage from behind |
-| Colosifite greatsword | `colosifitegreatsword` | 6.5 | -3.5 |  |  | 400 |  | Hits also hurt mobs next to the target |
-| Colosifite halbert | `colosifitehalbert` | 7 | -3.5 |  |  | 400 |  | One more block of reach |
+| Colosifite greatsword | `colosifitegreatsword` | 6.5 | -3.5 |  |  | 400 |  | Hold use 1 s, let go: slam all around (5 souls) / Hits also hurt mobs next to the target |
+| Colosifite halbert | `colosifitehalbert` | 7 | -3.5 |  |  | 400 |  | Hold use 1 s, let go: thrust 6 blocks (5 souls) / One more block of reach |
 | Colosifite hoe | `colosifitehoe` | 0 | -3 |  |  | 400 | 7 | Harvests and replants grown crops 3 x 3 |
 | Colosifite ingot | `colosifiteingot` |  |  |  |  |  |  |  |
 | Colosifite pickaxe | `colosifitepickaxe` | 2 | -3 |  |  | 500 | 7 | Sneak: mines the whole ore vein |
@@ -52,8 +52,8 @@ Attack damage and speed are the modifiers on top of the player's base (1 damage,
 | Emerald Leggings | `emeraldarmorlegs` |  |  | 7 | 4 | 780 |  | Full set: luck |
 | Emerald axe | `emeraldaxe` | 4 | -3 |  |  | 3000 | 7 | Sneak: fells the whole tree |
 | Emerald dagger | `emeralddagger` | 6 | -3 |  |  | 2000 |  | Double damage from behind |
-| Emerald greatsword | `emeraldgreatsword` | 7 | -3 |  |  | 300 |  | Hits also hurt mobs next to the target |
-| Emerald halbert | `emeraldhalbert` | 8 | -3 |  |  | 2000 |  | One more block of reach |
+| Emerald greatsword | `emeraldgreatsword` | 7 | -3 |  |  | 300 |  | Hold use 1 s, let go: slam all around (5 souls) / Hits also hurt mobs next to the target |
+| Emerald halbert | `emeraldhalbert` | 8 | -3 |  |  | 2000 |  | Hold use 1 s, let go: thrust 6 blocks (5 souls) / One more block of reach |
 | Emerald hoe | `emeraldhoe` | 0 | -3 |  |  | 10000 | 6 | Harvests and replants grown crops 3 x 3 |
 | Emerald pickaxe | `emeraldpickaxe` | 2 | -3 |  |  | 3000 | 8 | Sneak: mines the whole ore vein |
 | Emerald shovel | `emeraldshovel` | 3.5 | -3 |  |  | 3000 | 7 |  |
@@ -70,8 +70,8 @@ Attack damage and speed are the modifiers on top of the player's base (1 damage,
 | Lapis Leggings | `lapisarmorlegs` |  |  | 3 | 0.4 | 225 |  | Full set: 25% more experience |
 | Lapis axe | `lapisaxe` | 4 | -3 |  |  | 600 | 4 |  |
 | Lapis dagger | `lapisdagger` | 3.5 | -2.5 |  |  | 600 |  | Double damage from behind |
-| Lapis greatsword | `lapisgreatsword` | 5 | -3.5 |  |  | 600 |  | Hits also hurt mobs next to the target |
-| Lapis halbert | `lapishalbert` | 5.5 | -3.5 |  |  | 600 |  | One more block of reach |
+| Lapis greatsword | `lapisgreatsword` | 5 | -3.5 |  |  | 600 |  | Hold use 1 s, let go: slam all around (5 souls) / Hits also hurt mobs next to the target |
+| Lapis halbert | `lapishalbert` | 5.5 | -3.5 |  |  | 600 |  | Hold use 1 s, let go: thrust 6 blocks (5 souls) / One more block of reach |
 | Lapishoe | `lapishoe` | 0 | -3 |  |  | 700 | 5 | Harvests and replants grown crops 3 x 3 |
 | Lapis pickaxe | `lapispickaxe` | 1 | -3 |  |  | 700 | 5 |  |
 | lapis shovel | `lapisshovel` | 2.5 | -3 |  |  | 600 | 4.5 |  |
@@ -105,8 +105,8 @@ Attack damage and speed are the modifiers on top of the player's base (1 damage,
 | Quartz Leggings | `quartzamorlegs` |  |  | 4 | 1.3 | 375 |  | Full set: speed |
 | Quartz axe | `quartzaxe` | 3 | -2.8 |  |  | 450 | 4.5 |  |
 | Quartz dagger | `quartzdagger` | 3.5 | -2.5 |  |  | 400 |  | Double damage from behind |
-| Quartz greatsword | `quartzgreatsword` | 5 | -3.3 |  |  | 400 |  | Hits also hurt mobs next to the target |
-| Quartz halbert | `quartzhalber` | 6 | -3.4 |  |  | 400 |  | One more block of reach |
+| Quartz greatsword | `quartzgreatsword` | 5 | -3.3 |  |  | 400 |  | Hold use 1 s, let go: slam all around (5 souls) / Hits also hurt mobs next to the target |
+| Quartz halbert | `quartzhalber` | 6 | -3.4 |  |  | 400 |  | Hold use 1 s, let go: thrust 6 blocks (5 souls) / One more block of reach |
 | Quartz hoe | `quartzhoe` | 0 | -3 |  |  | 450 | 5 | Harvests and replants grown crops 3 x 3 |
 | Quartz pickaxe | `quartzpickaxe` | 1 | -3 |  |  | 450 | 5 |  |
 | Quartz shovel | `quartzshovel` | 1 | -3 |  |  | 450 | 5 |  |
@@ -132,17 +132,18 @@ Attack damage and speed are the modifiers on top of the player's base (1 damage,
 | Name | Id | Attack damage | Attack speed | Armour | Toughness | Durability | Mining speed | Tooltip |
 |---|---|---|---|---|---|---|---|---|
 | Shadow amulet | `shadow_amulet` |  |  |  |  |  |  | Sneak more than twice as fast / Wear it in a trinket slot (G) or hold it in your off hand |
+| Shadow crown | `shadow_crown` |  |  |  |  |  |  | Your soul pool holds 150, and you see in the dark / Wear it in a trinket slot (G) |
 | Shadow shard | `shadow_shard` |  |  |  |  |  |  | Cold to the touch |
 | Shadow axe | `shadowaxe` | 5 | -3 |  |  | 8000 | 8 | Sneak: fells the whole tree |
 | Shadow Chestplate | `shadowbody` |  |  | 8 | 2.5 | 560 |  | Full set: night vision |
 | Shadow Boots | `shadowboots` |  |  | 4 | 2.5 | 455 |  | Full set: night vision |
 | Shadow dagger | `shadowdagger` | 6 | -2.5 |  |  | 8000 |  | Double damage from behind |
-| Shadow greatsword | `shadowgreatsword` | 9 | -3.4 |  |  | 8000 |  | Hits also hurt mobs next to the target |
+| Shadow greatsword | `shadowgreatsword` | 9 | -3.4 |  |  | 8000 |  | Hold use 1 s, let go: slam all around (5 souls) / Hits also hurt mobs next to the target |
 | Shadow Helmet | `shadowhelmet` |  |  | 4 | 2.5 | 385 |  | Full set: night vision |
 | Shadow hoe | `shadowhoe` | 0 | -3 |  |  | 8000 | 4 | Harvests and replants grown crops 3 x 3 |
 | Shadow ingot | `shadowingot` |  |  |  |  |  |  |  |
 | Shadow Leggings | `shadowlegs` |  |  | 7 | 2.5 | 525 |  | Full set: night vision |
-| Shadow halbert | `shadowotehrweapon` | 10 | -3.5 |  |  | 8000 |  | One more block of reach |
+| Shadow halbert | `shadowotehrweapon` | 10 | -3.5 |  |  | 8000 |  | Hold use 1 s, let go: thrust 6 blocks (5 souls) / One more block of reach |
 | Shadow pickaxe | `shadowpickaxe` | 3 | -3 |  |  | 8000 | 7 | Sneak: mines the whole ore vein |
 | Shadows hovel | `shadowshovel` | 3.5 | -3 |  |  | 8000 | 7 |  |
 | Shadow sword | `shadowsword` | 8 | -3 |  |  | 8000 |  |  |
@@ -176,7 +177,12 @@ Attack damage and speed are the modifiers on top of the player's base (1 damage,
 | Golem core | `golem_core` |  |  |  |  |  |  | Wakes an armory golem that follows and guards you |
 | magma sword | `lavasword` | 6.5 | -2.5 |  |  | 10000 |  | Sets targets on fire |
 | Long stick | `longstick` |  |  |  |  |  |  | used for weapons that need a longer handle |
+| Phantom blade | `phantom_blade` | 8 | -2.4 |  |  | 2031 |  | Each hit spends a soul from your pool for 4 more damage |
 | Pigman sword | `pigmansword` | 7.5 | -3 |  |  | 10000 |  | 50% more damage to piglins and hoglins |
+| Reaper's boots | `reaper_boots` |  |  | 3 | 2 | 429 |  | Full set: 2 souls a kill, and wither can't harm you |
+| Reaper's hood | `reaper_hood` |  |  | 3 | 2 | 363 |  | Full set: 2 souls a kill, and wither can't harm you |
+| Reaper's leggings | `reaper_leggings` |  |  | 6 | 2 | 495 |  | Full set: 2 souls a kill, and wither can't harm you |
+| Reaper's robe | `reaper_robe` |  |  | 8 | 2 | 528 |  | Full set: 2 souls a kill, and wither can't harm you |
 | Reaper scythe | `reaperscyth` | 5 | -3 |  |  | 1000 | 8 | Harvests crops 5 x 5; kills may drop heads |
 | Recall charm | `recall_charm` |  |  |  |  |  |  | Takes you to your bed, or the waystone you bind it to (sneak-use on one). Costs 1 level |
 | Ring of luck | `ring_of_luck` |  |  |  |  |  |  | The tarnished ring, made whole again / Wear it in a trinket slot (G) or hold it in your off hand |
@@ -189,6 +195,7 @@ Attack damage and speed are the modifiers on top of the player's base (1 damage,
 | obsidainblade | `swordpart3` |  |  |  |  |  |  | is it jsut a obsidain blade? |
 | Tarnished ring | `tarnished_ring` |  |  |  |  |  |  | It was worth something once |
 | The nether's legacy | `thenetherlegacy` | 10 | -2.5 |  |  | 10000 |  | 50% more damage in the Nether |
+| Upgrade tome | `upgrade_tome` |  |  |  |  |  |  | Pays for one soul forge upgrade in place of the soul jar and the levels / The relic is still needed |
 
 ## Blocks
 

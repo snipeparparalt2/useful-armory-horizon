@@ -29,6 +29,9 @@
     ],
     "minecraft:lore": [
       {
+        "text": "Hold use 1 s, let go: slam all around (5 souls)"
+      },
+      {
         "text": "Hits also hurt mobs next to the target"
       }
     ]

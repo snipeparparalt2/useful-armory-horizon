@@ -150,6 +150,12 @@
     "useful_armory:soul_jar_full",
     "useful_armory:waystone",
     "useful_armory:soul_forge",
-    "useful_armory:upgrade_tome"
+    "useful_armory:upgrade_tome",
+    "useful_armory:phantom_blade",
+    "useful_armory:shadow_crown",
+    "useful_armory:reaper_hood",
+    "useful_armory:reaper_robe",
+    "useful_armory:reaper_leggings",
+    "useful_armory:reaper_boots"
   ]
 }
