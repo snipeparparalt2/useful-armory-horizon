@@ -676,6 +676,8 @@ def main():
     known = {p.stem for p in (DATA / "horizon/item").glob("*.json")} | {p.stem for p in (DATA / "horizon/block").glob("*.json")}
     loot_and_mobs(known)
     # ---- Batch C: soul forge and upgrades ----
+    import gen_batchc_forge  # the upgrade tome (citadel loot names it)
+    gen_batchc_forge.main()
     # ---- Batch C: soul pool and charged attacks ----
     # ---- Batch C: creatures and bosses ----
     # ---- Batch C: citadel, door and map scrap ----

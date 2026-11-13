@@ -692,5 +692,198 @@
       ],
       "setting": "trinkets"
     }
-  ]
+  ],
+  "soul_forge": {
+    "blocks": [
+      "useful_armory:soul_forge"
+    ],
+    "setting": "soul_forge",
+    "full_jar": "useful_armory:soul_jar_full",
+    "empty_jar": "useful_armory:soul_jar",
+    "tome": "useful_armory:upgrade_tome",
+    "levels": [
+      5,
+      10,
+      15
+    ],
+    "kinds": {
+      "weapons": [
+        "#minecraft:swords",
+        "#minecraft:axes",
+        "#minecraft:spears",
+        "minecraft:trident",
+        "minecraft:mace",
+        "useful_armory:aquitegreatsword",
+        "useful_armory:aquitesword",
+        "useful_armory:colosifitegreatsword",
+        "useful_armory:colosifitesword",
+        "useful_armory:emeraldgreatsword",
+        "useful_armory:emeraldsword",
+        "useful_armory:lapisgreatsword",
+        "useful_armory:lapissword",
+        "useful_armory:lavasword",
+        "useful_armory:obsidiansword",
+        "useful_armory:pigmansword",
+        "useful_armory:quartzgreatsword",
+        "useful_armory:quartzsword",
+        "useful_armory:redstonesword",
+        "useful_armory:shadowgreatsword",
+        "useful_armory:shadowsword",
+        "useful_armory:aquitedagger",
+        "useful_armory:colosifitedagger",
+        "useful_armory:emeralddagger",
+        "useful_armory:lapisdagger",
+        "useful_armory:quartzdagger",
+        "useful_armory:shadowdagger",
+        "useful_armory:aquitehalbert",
+        "useful_armory:colosifitehalbert",
+        "useful_armory:emeraldhalbert",
+        "useful_armory:lapishalbert",
+        "useful_armory:quartzhalber",
+        "useful_armory:shadowotehrweapon",
+        "useful_armory:souleater",
+        "useful_armory:thenetherlegacy",
+        "useful_armory:reaperscyth",
+        "useful_armory:aquiteaxe",
+        "useful_armory:colosifiteaxe",
+        "useful_armory:emeraldaxe",
+        "useful_armory:lapisaxe",
+        "useful_armory:obsidianaxe",
+        "useful_armory:quartzaxe",
+        "useful_armory:redstoneaxe",
+        "useful_armory:shadowaxe"
+      ],
+      "tools": [
+        "#minecraft:axes",
+        "#minecraft:pickaxes",
+        "#minecraft:shovels",
+        "#minecraft:hoes",
+        "useful_armory:aquiteaxe",
+        "useful_armory:aquitehoe",
+        "useful_armory:aquitepickaxe",
+        "useful_armory:aquiteshovel",
+        "useful_armory:colosifiteaxe",
+        "useful_armory:colosifitehoe",
+        "useful_armory:colosifitepickaxe",
+        "useful_armory:colosifiteshovel",
+        "useful_armory:emeraldaxe",
+        "useful_armory:emeraldhoe",
+        "useful_armory:emeraldpickaxe",
+        "useful_armory:emeraldshovel",
+        "useful_armory:lapisaxe",
+        "useful_armory:lapishoe",
+        "useful_armory:lapispickaxe",
+        "useful_armory:lapisshovel",
+        "useful_armory:obsidianaxe",
+        "useful_armory:obsidianhoe",
+        "useful_armory:obsidianpickaxe",
+        "useful_armory:obsidianshovel",
+        "useful_armory:quartzaxe",
+        "useful_armory:quartzhoe",
+        "useful_armory:quartzpickaxe",
+        "useful_armory:quartzshovel",
+        "useful_armory:reaperscyth",
+        "useful_armory:redstoneaxe",
+        "useful_armory:redstonehoe",
+        "useful_armory:redstonepicaxe",
+        "useful_armory:redstoneshovel",
+        "useful_armory:shadowaxe",
+        "useful_armory:shadowhoe",
+        "useful_armory:shadowpickaxe",
+        "useful_armory:shadowshovel"
+      ],
+      "armour": [
+        "#minecraft:head_armor",
+        "#minecraft:chest_armor",
+        "#minecraft:leg_armor",
+        "#minecraft:foot_armor",
+        "useful_armory:aquitehelmet",
+        "useful_armory:colosifitearmorhelmet",
+        "useful_armory:emeraldarmorhelmet",
+        "useful_armory:lapisarmorhelmet",
+        "useful_armory:obsidainarmorhelmet",
+        "useful_armory:quartzamorhelmet",
+        "useful_armory:redstonearmorhelmet",
+        "useful_armory:shadowhelmet",
+        "useful_armory:ultimateahelmet",
+        "useful_armory:aquitebody",
+        "useful_armory:colosifitearmorbody",
+        "useful_armory:emeraldarmorbody",
+        "useful_armory:lapisarmorbody",
+        "useful_armory:obsidainarmorbody",
+        "useful_armory:quartzamorbody",
+        "useful_armory:redstonearmorbody",
+        "useful_armory:shadowbody",
+        "useful_armory:ultimateabody",
+        "useful_armory:aquitelegs",
+        "useful_armory:colosifitearmorlegs",
+        "useful_armory:emeraldarmorlegs",
+        "useful_armory:lapisarmorlegs",
+        "useful_armory:obsidainarmorlegs",
+        "useful_armory:quartzamorlegs",
+        "useful_armory:redstonearmorlegs",
+        "useful_armory:shadowlegs",
+        "useful_armory:ultimatealegs",
+        "useful_armory:aquiteboots",
+        "useful_armory:colosifitearmorboots",
+        "useful_armory:emeraldarmorboots",
+        "useful_armory:lapisarmorboots",
+        "useful_armory:obsidainarmorboots",
+        "useful_armory:quartzamorboots",
+        "useful_armory:redstonearmorboots",
+        "useful_armory:shadowboots",
+        "useful_armory:ultimateaboots"
+      ]
+    },
+    "upgrades": [
+      {
+        "name": "sharpened",
+        "relic": "useful_armory:ancient_hilt",
+        "kinds": [
+          "weapons"
+        ],
+        "amount": 2.0
+      },
+      {
+        "name": "reinforced",
+        "relic": "useful_armory:forge_hammer_head",
+        "kinds": [
+          "all"
+        ],
+        "amount": 0.5
+      },
+      {
+        "name": "swift",
+        "relic": "useful_armory:shadow_shard",
+        "kinds": [
+          "weapons",
+          "tools"
+        ],
+        "amount": 0.1
+      },
+      {
+        "name": "warded",
+        "relic": "useful_armory:tarnished_ring",
+        "kinds": [
+          "armour"
+        ],
+        "amount": 0.08
+      },
+      {
+        "name": "soulbound",
+        "relic": "useful_armory:cracked_soul_gem",
+        "kinds": [
+          "all"
+        ]
+      },
+      {
+        "name": "radiant",
+        "relic": "minecraft:glowstone",
+        "kinds": [
+          "all"
+        ],
+        "amount": 12
+      }
+    ]
+  }
 }
