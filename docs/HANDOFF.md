@@ -173,6 +173,13 @@ modifiers as carried effects, a sitting pose, bodies built in code (`layer_defin
 bosses.
 
 **Limits found:**
+- **`native_living_incoming_damage_v2`, `_v3` and the knockback hook never run in a plain mixin
+  build** (found 2026-11-13 by Batch C's souls agent, checked in `game/native_hooks.rs` ~9640 and
+  `game/mace.rs:211`): the game calls them only while `mod_api::mods()` is non-empty, and the
+  owner's launcher build has no trait mods (`entry::main()` passes an empty list). So the phase 2
+  weapon effects, the mob hit effects, the set damage cuts and Obsidian's knockback were dead in
+  his game. They are being moved to v1 (`native_living_incoming_damage`, which always runs) and
+  ticks. Never use v2, v3 or the knockback hook in this library.
 - `living_incoming_damage_v2` fires only for a player's weapon hit; mob-on-player damage is v3,
   which has no host, so hit effects are applied in the hurt player's next `player_tick`.
 
