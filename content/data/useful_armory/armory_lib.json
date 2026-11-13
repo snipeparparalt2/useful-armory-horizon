@@ -55,6 +55,10 @@
       {
         "key": "trinkets",
         "label": "Trinkets"
+      },
+      {
+        "key": "soul_forge",
+        "label": "Soul forge"
       }
     ]
   },

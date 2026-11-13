@@ -204,6 +204,7 @@ def build():
                 {"key": "soul_jar", "label": "Soul jar"},
                 {"key": "waystones", "label": "Waystones"},
                 {"key": "trinkets", "label": "Trinkets"},
+                {"key": "soul_forge", "label": "Soul forge"},
             ],
         },
         "gear_lights": [{"items": items, "color": f"#{rgb:06x}", "setting": "glow"}
