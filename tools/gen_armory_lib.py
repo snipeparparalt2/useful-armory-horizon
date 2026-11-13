@@ -263,6 +263,42 @@ def build():
         "trinket_slots": {"slots": 3, "key": "key.keyboard.g", "setting": "trinkets"},
         "trinkets": [trinket(iid, spec[3]) for iid, spec in TRINKETS.items()],
         # ---- Batch C: soul forge and upgrades ----
+        # The soul forge: the item, a relic and a full soul jar (it comes back empty) or the
+        # upgrade tome, and 5, 10, 15 levels (none with the tome) add one of six upgrades. What
+        # counts as a weapon, a tool or armour: vanilla's item tags, and ours by name.
+        "soul_forge": {
+            "blocks": blocks("soul_forge"), "setting": "soul_forge",
+            "full_jar": ids("soul_jar_full")[0], "empty_jar": ids("soul_jar")[0],
+            "tome": ids("upgrade_tome")[0], "levels": [5, 10, 15],
+            "kinds": {
+                "weapons": ["#minecraft:swords", "#minecraft:axes", "#minecraft:spears",
+                            "minecraft:trident", "minecraft:mace"]
+                + ending("sword") + ending("dagger") + ending("halbert")
+                + ids("quartzhalber", "shadowotehrweapon", "souleater", "thenetherlegacy",
+                      "reaperscyth")
+                + [f"{NS}:{i}" for i in ITEMS if i.endswith("axe") and "pic" not in i],
+                "tools": ["#minecraft:axes", "#minecraft:pickaxes", "#minecraft:shovels",
+                          "#minecraft:hoes"]
+                + [f"{NS}:{i}" for i in ITEMS
+                   if i.endswith(("axe", "shovel", "hoe")) or i == "reaperscyth"],
+                "armour": ["#minecraft:head_armor", "#minecraft:chest_armor",
+                           "#minecraft:leg_armor", "#minecraft:foot_armor"]
+                + ending("helmet") + ending("body") + ending("legs") + ending("boots"),
+            },
+            "upgrades": [
+                {"name": "sharpened", "relic": ids("ancient_hilt")[0], "kinds": ["weapons"],
+                 "amount": 2.0},
+                {"name": "reinforced", "relic": ids("forge_hammer_head")[0], "kinds": ["all"],
+                 "amount": 0.5},
+                {"name": "swift", "relic": ids("shadow_shard")[0], "kinds": ["weapons", "tools"],
+                 "amount": 0.1},
+                {"name": "warded", "relic": ids("tarnished_ring")[0], "kinds": ["armour"],
+                 "amount": 0.08},
+                {"name": "soulbound", "relic": ids("cracked_soul_gem")[0], "kinds": ["all"]},
+                {"name": "radiant", "relic": "minecraft:glowstone", "kinds": ["all"],
+                 "amount": 12},
+            ],
+        },
         # ---- Batch C: soul pool and charged attacks ----
         # ---- Batch C: creatures and bosses ----
         # ---- Batch C: citadel, door and map scrap ----

@@ -75,6 +75,9 @@ BLOCKS = {
 # block id: lore lines on its item
 BLOCK_LORE = {
     "waystone": ["Right-click to travel to the waystones you have found"],
+    # Batch C: what the soul forge does (Armory Lib's forge menu)
+    "soul_forge": ["Right-click: add an upgrade to an item with a relic,",
+                   "a full soul jar and 5, 10 or 15 levels (up to three)"],
 }
 
 I = f"{NS}:"

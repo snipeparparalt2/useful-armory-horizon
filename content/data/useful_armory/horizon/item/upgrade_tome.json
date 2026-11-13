@@ -1,0 +1,21 @@
+{
+  "template": "minecraft:iron_ingot",
+  "components": {
+    "minecraft:item_model": "useful_armory:upgrade_tome",
+    "minecraft:item_name": {
+      "translate": "item.useful_armory.upgrade_tome"
+    },
+    "!minecraft:cooking_fuel": {},
+    "!minecraft:repairable": {},
+    "minecraft:lore": [
+      {
+        "text": "Pays for one soul forge upgrade in place of the soul jar and the levels"
+      },
+      {
+        "text": "The relic is still needed"
+      }
+    ]
+  },
+  "max_stack_size": 16,
+  "rarity": "rare"
+}
