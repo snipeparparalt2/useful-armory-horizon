@@ -252,26 +252,12 @@
       "kind": "useful_armory:pigman_king",
       "no_conversion": true,
       "no_sunburn": true,
-      "fire_proof": true,
-      "on_hit": [
-        {
-          "effect": "minecraft:slowness",
-          "amplifier": 1,
-          "ticks": 40
-        }
-      ]
+      "fire_proof": true
     },
     {
       "kind": "useful_armory:reaper",
       "no_conversion": true,
-      "no_sunburn": true,
-      "on_hit": [
-        {
-          "effect": "minecraft:wither",
-          "amplifier": 0,
-          "ticks": 60
-        }
-      ]
+      "no_sunburn": true
     },
     {
       "kind": "useful_armory:shade",
@@ -806,6 +792,13 @@
       "color": "yellow",
       "experience": 50,
       "music": "minecraft:music.nether.crimson_forest",
+      "on_hit": [
+        {
+          "effect": "minecraft:slowness",
+          "amplifier": 1,
+          "ticks": 40
+        }
+      ],
       "phases": [
         {
           "below": 0.5,
@@ -823,6 +816,13 @@
       "color": "purple",
       "experience": 100,
       "music": "minecraft:music.dragon",
+      "on_hit": [
+        {
+          "effect": "minecraft:wither",
+          "amplifier": 0,
+          "ticks": 60
+        }
+      ],
       "phases": [
         {
           "below": 0.66,

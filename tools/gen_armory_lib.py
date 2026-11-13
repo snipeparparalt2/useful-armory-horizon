@@ -118,10 +118,8 @@ MOB_RULES = {
     "ember_brute": {"fire_proof": True, "ignite_seconds": 4},
     "lost_pigman": {"fire_proof": True},
     "tide_lurker": {"on_hit": [{"effect": "minecraft:slowness", "amplifier": 1, "ticks": 100}]},
-    # Batch C. The bosses' hits in every phase; what a later phase adds is in BOSSES below.
-    "pigman_king": {"fire_proof": True,
-                    "on_hit": [{"effect": "minecraft:slowness", "amplifier": 1, "ticks": 40}]},
-    "reaper": {"on_hit": [{"effect": "minecraft:wither", "amplifier": 0, "ticks": 60}]},
+    # Batch C. The bosses' hits are in BOSSES below (Armory Lib hears them without a trait mod).
+    "pigman_king": {"fire_proof": True},
     # Each hit takes 5 souls from the player's pool (the soul pool's own field, read by its section).
     "soul_wraith": {"steal_souls": 5},
 }
@@ -140,16 +138,19 @@ LOOKS = {
 }
 
 # Bosses (Batch C): a boss bar of their colour while a player is within 48 blocks, the music of the
-# fight (vanilla events), experience on top of the zombie template's 5, and phases. A phase begins
-# when the boss's health first falls to "below" of its maximum: it calls "summon" once, moves "speed"
-# faster (a share of its base speed) and its hits set a player alight for "ignite_seconds".
+# fight (vanilla events), experience on top of the zombie template's 5, what its blows do to a player
+# ("on_hit", "ignite_seconds") and phases. A phase begins when the boss's health first falls to "below"
+# of its maximum: it calls "summon" once, moves "speed" faster (a share of its base speed), and its
+# blows do what the phase adds as well.
 BOSSES = {
     "forge_warden": {"color": "red", "experience": 50, "music": "minecraft:music.overworld.deep_dark",
                      "phases": [{"below": 0.5, "summon": {"kind": "tower_sentry", "count": 2},
                                  "speed": 0.2, "ignite_seconds": 5}]},
     "pigman_king": {"color": "yellow", "experience": 50, "music": "minecraft:music.nether.crimson_forest",
+                    "on_hit": [{"effect": "minecraft:slowness", "amplifier": 1, "ticks": 40}],
                     "phases": [{"below": 0.5, "summon": {"kind": "lost_pigman", "count": 3}, "speed": 0.25}]},
     "reaper": {"color": "purple", "experience": 100, "music": "minecraft:music.dragon",
+               "on_hit": [{"effect": "minecraft:wither", "amplifier": 0, "ticks": 60}],
                "phases": [{"below": 0.66, "summon": {"kind": "shade", "count": 3}},
                           {"below": 0.33, "speed": 0.3}]},
     "citadel_jailer": {"color": "white", "experience": 20},
