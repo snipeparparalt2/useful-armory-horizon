@@ -165,7 +165,10 @@ target in `work/useful-armory-port/.batchc/`:
 .batchc/check-lib.sh <library tree>/mixins   # apply to Horizon fdc87ae and cargo check, one at a time
 .batchc/test-lib.sh <library tree>           # the library's unit tests
 ARMORY_LIB_FILE=<ua tree>/content/data/useful_armory/armory_lib.json .batchc/test-lib.sh <library tree> checks_a_mods_file
+.batchc/tools/bin/cargo-horizon-mod.exe horizon-mod check <file>   # Horizon's packager check (.hmod or .hnmod)
 ```
+`.batchc/other-mods/` holds the owner's other native mods unpacked, for checking the library
+applied together with them.
 
 `check-lib.sh` fails on a compile error or on any warning Horizon alone doesn't have (Horizon has
 12 of its own on Windows, so plain `-D warnings` can't be used here). Useful Armory: run the
