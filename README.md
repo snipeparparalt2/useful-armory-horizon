@@ -140,7 +140,7 @@ pack.
 
 - [x] New mobs: shade, tide lurker, ember brute and lost pigman, plus their own looks for the vault guardian and tower sentry (looks and behaviour with Armory Lib)
 - [x] Gold chicken, a tameable shadow hound and the armory golem summoned with a golem core (with Armory Lib)
-- [ ] Trinkets (rings, charms, amulets), backpacks, waystones and the recall charm
+- [x] Trinkets (rings, charms, amulets), backpacks, waystones and the recall charm (with Armory Lib)
 - [ ] Soul jar, soul forge upgrades, and charged greatsword and halberd attacks
 - [ ] Bosses (forge warden, pigman king, reaper) and the shadow citadel
 - [ ] Custom enchantments and armour trims

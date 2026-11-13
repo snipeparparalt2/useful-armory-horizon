@@ -9,7 +9,7 @@
     "!minecraft:repairable": {},
     "minecraft:lore": [
       {
-        "text": "Takes you back to your bed or a waystone you have found"
+        "text": "Takes you to your bed, or the waystone you bind it to (sneak-use on one). Costs 1 level"
       }
     ]
   },

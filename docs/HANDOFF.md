@@ -273,14 +273,20 @@ Trinkets already work **in the off hand** through vanilla attribute modifiers:
 - shadow amulet: sneaking speed
 - ring of luck: +2 luck
 
-**Native side still to do:**
-- Trinkets work anywhere in the hotbar (apply the same modifiers), and the lapis ring's bonus
-  experience (it has no vanilla attribute).
-- Backpack inventories, stored on the item.
-- Waystone discovery, naming and travel (costs experience by distance), and the recall charm
-  teleport.
-- ~~The golem core summoning the armory golem.~~ Done in Batch A (through Armory Lib).
-- The soul jar filling from kills and turning into `soul_jar_full`.
+**Done through Armory Lib (2026-11-13, type-checked, not play-tested):**
+- Trinkets: three trinket slots in their own screen, opened with G or `/trinkets`. The off hand
+  keeps working. The lapis ring gives +25% experience (the lapis armour set's bonus).
+- Backpacks: right-click to open; small 9, medium 18, large 27 slots.
+- Soul jar: fills from any mob the player kills while it is in the hotbar or off hand. Full at 50,
+  then it becomes `soul_jar_full`.
+- Waystones: right-click to find one and open the travel list. Travel is free, 60-second
+  cooldown. A name tag renames one.
+- Recall charm: takes you to your bed or respawn point, or to the waystone you bound it to
+  (sneak-use it on one). Costs 1 level, 2-minute cooldown.
+- The golem core summoning the armory golem (Batch A).
+- Settings switches: backpacks, soul jar, waystones, trinkets.
+
+**Still to do:**
 - The soul forge menu (phase 5).
 
 - Trinkets: eight passive accessories (aquite ring, colosifite charm, emerald amulet, lapis
