@@ -236,7 +236,7 @@ def structures(schema_path=None):
             continue
         structure = {
             "type": "minecraft:jigsaw", "biomes": f"#{NS}:has_structure/{name}", "step": place["step"],
-            "spawn_overrides": {}, "terrain_adaptation": place["terrain"],
+            "spawn_overrides": SPAWN_OVERRIDES.get(name, {}), "terrain_adaptation": place["terrain"],
             "start_pool": _q(place.get("start_pool", f"{name}/start")),
             "size": place.get("size", 1), "start_height": height(place["start_height"]),
             "max_distance_from_center": place.get("max_distance", 80),
@@ -377,7 +377,22 @@ MOBS = {
                      "minecraft:attack_damage": 5.0, "minecraft:armor": 2.0},
                     [("minecraft:gold_nugget", 1, 3, None), ("emagma", 1, 1, 0.15),
                      ("pigmansword", 1, 1, 0.02)]),
+    # 0.1.7 phase 5, companions. Copies of the wandering trader (TEMPLATES), whose behaviour is
+    # all goals: Armory Lib replaces them with a tame wolf's, and gives the melee damage the
+    # trader has no attribute for (armory_lib.json "companions"). Without the library they
+    # are harmless wanderers.
+    "shadow_hound": ("Shadow hound",
+                     {"minecraft:max_health": 24.0, "minecraft:movement_speed": 0.32,
+                      "minecraft:armor": 2.0},
+                     [("minecraft:bone", 0, 2, None), ("shadow_shard", 1, 1, 0.35)]),
+    "armory_golem": ("Armory golem",
+                     {"minecraft:max_health": 60.0, "minecraft:movement_speed": 0.25,
+                      "minecraft:armor": 8.0, "minecraft:knockback_resistance": 0.6},
+                     [("minecraft:iron_ingot", 2, 4, None), ("aquiteingot", 1, 1, 0.5)]),
 }
+# Mob types that copy another template than the zombie (Horizon allows the zombie, the villager
+# and the wandering trader).
+TEMPLATES = {"shadow_hound": "minecraft:wandering_trader", "armory_golem": "minecraft:wandering_trader"}
 # Natural spawning (neoforge:add_spawns, read by Horizon's mod_content_biomes.rs). One file per
 # biome set: a modifier's "biomes" is one tag or a list of ids, never both. Weights sit next to
 # vanilla's monster spawns (zombie 95, zombified piglin 100).
@@ -389,6 +404,13 @@ SPAWNS = {
     "ember_brute_badlands": ("ember_brute", "#minecraft:is_badlands", 20, 1, 1),
     "ember_brute_savanna": ("ember_brute", "#minecraft:is_savanna", 15, 1, 1),
     "lost_pigman_nether_wastes": ("lost_pigman", ["minecraft:nether_wastes"], 40, 1, 3),
+    # A creature (the trader's category): with the dark forest's animals, rarely.
+    "shadow_hound_dark_forest": ("shadow_hound", ["minecraft:dark_forest"], 3, 1, 2),
+}
+# Creatures a place spawns inside it (a structure's "spawn_overrides"), by place.
+SPAWN_OVERRIDES = {
+    "shadow_vault": {"creature": {"bounding_box": "full", "spawns": [
+        {"type": "useful_armory:shadow_hound", "weight": 1, "minCount": 1, "maxCount": 2}]}},
 }
 
 
@@ -409,7 +431,7 @@ def loot_and_mobs(known_items):
                       pool(*rolls["rare"], rare, nothing)]})
     for mob, (_, attributes, drops) in MOBS.items():
         write_json(DATA / "horizon/entity_type" / f"{mob}.json",
-                   {"template": "minecraft:zombie", "attributes": attributes})
+                   {"template": TEMPLATES.get(mob, "minecraft:zombie"), "attributes": attributes})
         pools = []
         for name, lo, hi, chance in drops:
             entry = item(name, 1)

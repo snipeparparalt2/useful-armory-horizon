@@ -5,9 +5,10 @@ do beyond data, for Armory Lib (https://github.com/snipeparparalt2/armory_lib) t
     python3 tools/gen_armory_lib.py
 
 Useful Armory has no code of its own. With Armory Lib installed, this file gives the mod its
-settings page, the glow of its glowing gear, its creatures' looks and rules, the armour set
-bonuses, the tool abilities, the hoes' harvest sweep and the weapon effects. Without the
-library the file is ignored and the items, ores, creatures and places still work.
+settings page, the glow of its glowing gear, its creatures' looks, rules, sounds and
+companions, the gold chicken, the armour set bonuses, the tool abilities, the hoes' harvest
+sweep and the weapon effects. Without the library the file is ignored and the items, ores,
+creatures and places still work.
 The format is in Armory Lib's README.
 """
 import json
@@ -87,11 +88,34 @@ SETS = [
      {"no_fall_damage": True, "regen": {"every_ticks": 80, "health": 1.0}}),
 ]
 
-# Creature -> rules beyond "stays what it is and doesn't burn in daylight".
+# Creature -> rules beyond "stays what it is and doesn't burn in daylight" (zombie copies).
 MOB_RULES = {
-    "ember_brute": {"fire_proof": True},
+    "ember_brute": {"fire_proof": True, "ignite_seconds": 4},
     "lost_pigman": {"fire_proof": True},
     "tide_lurker": {"on_hit": [{"effect": "minecraft:slowness", "amplifier": 1, "ticks": 100}]},
+}
+
+# Creatures drawn on another body than a zombie's: the rig and its size.
+LOOKS = {
+    "shadow_hound": {"rig": "wolf", "scale": 1.5},
+    "armory_golem": {"rig": "humanoid", "scale": 1.3},
+}
+
+# Copies of the wandering trader that follow and fight for a player, with a tame wolf's goals.
+COMPANIONS = {
+    "shadow_hound": {"tame_with": ["bloddyrottenflesh"], "tame_chance": 0.33,
+                     "heal_with": ["bloddyrottenflesh", "minecraft:rotten_flesh"], "heal": 6.0,
+                     "attack_damage": 5.0},
+    "armory_golem": {"summon_with": "golem_core", "heal_with": ["minecraft:iron_ingot"],
+                     "heal": 15.0, "attack_damage": 10.0},
+}
+
+# Their voices: vanilla events (a content mod can't add minecraft: ones), pitched.
+SOUNDS = {
+    "shadow_hound": {"ambient": "entity.wolf.growl", "hurt": "entity.wolf.hurt",
+                     "death": "entity.wolf.death", "pitch": 0.7},
+    "armory_golem": {"ambient": "entity.iron_golem.repair", "hurt": "entity.iron_golem.hurt",
+                     "death": "entity.iron_golem.death", "pitch": 0.8},
 }
 
 PIGLIN_FAMILY = ["minecraft:piglin", "minecraft:piglin_brute", "minecraft:hoglin",
@@ -108,13 +132,28 @@ def build():
     for mob in MOBS:
         if not (textures / mob / f"{mob}.png").is_file():
             raise SystemExit(f"no texture for {mob}")
-        look = {"kind": f"{NS}:{mob}", "rig": "zombie", "texture": f"{NS}:entity/{mob}/{mob}"}
+        look = {"kind": f"{NS}:{mob}", "rig": "zombie", "texture": f"{NS}:entity/{mob}/{mob}",
+                **LOOKS.get(mob, {})}
         if (textures / mob / f"{mob}_e.png").is_file():
             look["emissive"] = f"{NS}:entity/{mob}/{mob}_e"
         looks.append(look)
-        # Copies of a zombie: daylight must not light them, nor water turn them into drowned.
-        rules.append({"kind": f"{NS}:{mob}", "no_conversion": True, "no_sunburn": True,
-                      **MOB_RULES.get(mob, {})})
+        template = json.loads((ROOT / "content/data" / NS / "horizon/entity_type" / f"{mob}.json")
+                              .read_text())["template"]
+        if template == "minecraft:zombie":
+            # Copies of a zombie: daylight must not light them, nor water turn them into drowned.
+            rules.append({"kind": f"{NS}:{mob}", "no_conversion": True, "no_sunburn": True,
+                          **MOB_RULES.get(mob, {})})
+    companions = []
+    for mob, c in sorted(COMPANIONS.items()):
+        if mob not in MOBS:
+            raise SystemExit(f"no such creature: {mob}")
+        made = {"kind": f"{NS}:{mob}", "setting": "companions", **c}
+        for key in ("tame_with", "heal_with"):
+            if key in made:
+                made[key] = [i if ":" in i else ids(i)[0] for i in made[key]]
+        if "summon_with" in made:
+            made["summon_with"] = ids(made["summon_with"])[0]
+        companions.append(made)
     hoes = [h for h in ending("hoe")]
     return {
         "schema": 1,
@@ -122,7 +161,8 @@ def build():
             "title": f"{manifest['name']} {manifest['version']}",
             "description": "Glowing gear lights up the world; full armour sets give bonuses; "
                            "sneak to vein mine, dig 3 x 3 or fell trees; hoes harvest an area; "
-                           "weapons have effects. Each part can be switched off here.",
+                           "weapons have effects; shadow hounds and armory golems fight for you; "
+                           "gold chickens lay nuggets. Each part can be switched off here.",
             "switches": [
                 {"key": "glow", "label": "Glow"},
                 {"key": "set_bonuses", "label": "Set bonuses"},
@@ -131,12 +171,23 @@ def build():
                 {"key": "tree_felling", "label": "Tree felling"},
                 {"key": "harvest_sweep", "label": "Harvest sweep"},
                 {"key": "weapon_effects", "label": "Weapon effects"},
+                {"key": "companions", "label": "Companions"},
+                {"key": "gold_chickens", "label": "Gold chickens"},
             ],
         },
         "gear_lights": [{"items": items, "color": f"#{rgb:06x}", "setting": "glow"}
                         for rgb, items in sorted(by_colour.items())],
         "mob_looks": looks,
         "mob_rules": rules,
+        "mob_sounds": [{"kind": f"{NS}:{mob}", **s} for mob, s in sorted(SOUNDS.items())],
+        "companions": companions,
+        # One chicken in 40 is gold, picked from its UUID; it lays a nugget about every 5 minutes.
+        "mob_variants": [
+            {"kind": "minecraft:chicken", "name": "gold_chicken", "one_in": 40,
+             "setting": "gold_chickens",
+             "drops": {"item": "minecraft:gold_nugget", "every_ticks": 6000},
+             "look": {"rig": "chicken", "texture": f"{NS}:entity/chicken/gold_chicken"}},
+        ],
         "armor_sets": [{"pieces": ids(*pieces), "setting": "set_bonuses", **bonus}
                        for pieces, bonus in SETS],
         "tools": [

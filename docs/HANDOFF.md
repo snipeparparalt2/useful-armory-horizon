@@ -116,7 +116,7 @@ Horizon's jigsaw rules (400 layouts, each with one treasure room).
 - Mobs: `textures/entity/<mob>/<mob>.png` + `<mob>_e.png` (glowing pixels only) for shade, tide
   lurker, ember brute, lost pigman, vault guardian and tower sentry. All are on the 64x64
   humanoid/zombie layout with both limb UV areas painted. Shadow hound is on the 64x32 wolf layout.
-  The armory golem and bosses still need art once their models exist.
+  The armory golem's texture is done (Batch A); the bosses still need art.
 - GitHub kit: README, `docs/images/` (banner, social preview, icon, showcases, animations.gif),
   `docs/SIGNING.md`, `horizon-registry.toml`. The owner still uploads `docs/images/social.png` as
   the social preview and sets the repo description and topics.
@@ -136,34 +136,43 @@ settings page, gear lights, mob looks, mob rules, carried effects, armour sets, 
 harvest sweeps and weapons. Code ids stay in the content mod's namespace. Check a file with
 `ARMORY_LIB_FILE=<path> cargo test checks_a_mods_file` in the library's repo.
 
-**How it is built** (checked against Horizon's launcher source, `launcher/src/native_mods/api.rs`,
-`inject.rs` and `dependencies.rs`, at `fdc87ae`):
-- An `[api]` package (`mixins/armory_lib/api/`, Cargo package `armory_lib`) using catalog hooks
-  and `Host`: the settings page, the gear light, mob looks, mob rules, carried effects, reading
-  the files. Other native mods can also call its `register_*` functions by declaring
-  `[dependencies] armory_lib = "^0.1"` (the launcher then adds the Cargo dependency).
-- A mixin half: `bridge.rs` is added to the client library (`client_lib.rs`) as the **public**
-  module `horizon_client::armory_lib_bridge` (`visibility = "pub"`), which both the `[api]`
-  package and mixin code can reach. It holds the gear rules, their logic and tests, the switches
-  and the daylight list. `gear.rs` (module `game::armory_lib_gear`) runs the gear rules from ten
-  catalog hook points (player tick, damage v2/v3, knockback, experience, destroy block, use item
-  on, hurt enemy, mob killed, loot drops). `sunburn.rs` is a cancellable HEAD injection at
-  `horizon_client_lib::mobs::ai::burn_undead`. These read `Game` directly and hook a raw target,
-  so the library is pinned to `fdc87ae`.
-- Facts found: mixin modules default to `pub(crate)`, so a public module in the client library is
-  the way an `[api]` package and mixin code share state. Trait injections are refused outside the
-  `horizon-client` crate. A binding's value may only be a target parameter or its borrow (`&*m`).
-- The library's own Options > Mods row is not listed (a trait mod turned off stops hearing hooks,
-  so a row it draws itself could never be turned back on). The page it draws for Useful Armory
-  replaces the content mod's own row, so the mod has one row with its switches.
+**How it is built (since 2026-11-13, library `v0.1.0-pre.3`): a plain mixin bundle, no `[api]`
+package.** A launcher newer than `fdc87ae` generates the trait-mod executable for a newer Horizon
+(`horizon_threads::GameAllocator`), so any `[api]` package failed the owner's build. Without one
+the launcher builds the game's own package and generates nothing.
+- Modules: `bridge.rs` and `goals.rs` in the client library (`client_lib.rs`; the bridge is the
+  public `horizon_client::armory_lib_bridge`), `logic.rs`, `hooks.rs` (public
+  `horizon_client::game::armory_lib`, with the `register_*` functions other mixin bundles can
+  call) and `gear.rs` in `game.rs`.
+- Catalog hooks run from HEAD injections into the game's own `native_*` functions with the game
+  as `&mut dyn Host` (`Game` implements `Host`): mods, settings, settings_click, visuals,
+  mob_submit, living_conversion_pre, living_incoming_damage_v3, player_tick, server_data_loaded,
+  client_resources_reloaded. The event structs are `#[non_exhaustive]` but built inside the same
+  crate. Gear and companions: player tick, damage v2/v3, knockback, experience, destroy block,
+  use item on, hurt enemy, mob killed, loot drops, interact entity. Raw targets:
+  `mobs::ai::burn_undead` (sunburn), `mobs::ai::native_register_goals` (companions, sounds) and
+  a RETURN injection on `Mob::voice_pitch` (pitch). So the library is pinned to `fdc87ae`.
+- Facts found: a module source may not start with `//!` or `#![...]`, and a helper may not have
+  attributes. Content mods may not ship `assets/minecraft/` (except atlases), so mob sounds are
+  vanilla events at a pitch. Mobs have no scale attribute at this commit (only players), so a
+  type's hitbox is its template's; looks set their own drawn size.
+- Tested against the owner's other native mods: with armor_status, fps_overlay, jei, lookat,
+  mousetricks, skins_3d, veinminer and zoom applied, the game type-checks. shulker_peek
+  (doesn't apply), distant_horizons, smartf3 and treefall (don't compile) fail at `fdc87ae` on
+  their own.
+
+**Also in the library (2026-11-13, `v0.1.0-pre.4`, Batch A):** companions (a wandering-trader
+copy gets a tame wolf's goals, `mobs::tame::register`, and melee damage; tamed with an item at a
+chance or summoned with one; owner and sitting kept as entity tags `armory_lib.owner.<uuid>` and
+`armory_lib.sitting`, synced into `extra.tame/owner/sitting` once a second), rare variants
+(picked from the UUID; own look; item drops), mob sounds with a pitch, and `ignite_seconds` on mob
+rules (sets the hit player alight through `game.player.fire_ticks`).
 
 **Not in the library yet:** item inventories, waypoints, block menus and screens, attribute
-modifiers as carried effects, bodies built in code (`layer_definitions`) for the armory golem and
+modifiers as carried effects, a sitting pose, bodies built in code (`layer_definitions`) for the
 bosses.
 
 **Limits found:**
-- `Host` has no way to set a player on fire, so the ember brute's burning hit is not done (a
-  mixin in the library could do it, as `gear.rs` does for the magma sword on mobs).
 - `living_incoming_damage_v2` fires only for a player's weapon hit; mob-on-player damage is v3,
   which has no host, so hit effects are applied in the hurt player's next `player_tick`.
 
@@ -175,8 +184,9 @@ cargo horizon-mod check dist/useful_armory-<version>.hmod
 (cd armory_lib && ARMORY_LIB_FILE=<this repo>/content/data/useful_armory/armory_lib.json cargo test checks_a_mods_file)
 (cd armory_lib && HORIZON_SRC=<checkout> tools/check.sh)               # the library against Horizon
 ```
-The library's check reproduces the launcher's staging (strip `[api]`, `horizon-mixins apply`, copy
-the `[api]` package to `native-api/armory_lib/`). The real launcher build has not been run.
+The library's check applies the bundle with horizon-mixins and checks `horizon-client` with
+warnings denied, as the launcher builds it. The owner's launcher build of `pre.2` failed only on
+the generated executable (fixed in `pre.3`); `pre.3` and later are not yet built there.
 
 **Releases (owner's decision, 2026-11-13): every update gets a GitHub release, in both repos.**
 Pushing a tag makes one (`.github/workflows/release.yml` in each repo): `v<version>-pre.N` is a
@@ -202,8 +212,16 @@ in: a shade in the crypt's collapsed room and the vault corridor, an ember brute
 watchtower lookout, a lost pigman in the pigman outpost.
 **Done through Armory Lib, declared in `armory_lib.json` (type-checked, not play-tested):** looks for
 the four mobs and the two guardians, no drowned conversion, no daylight burn, the tide
-lurker's slowing hit. **Still to do:** the ember brute's burning hit (see the library's limits),
-sounds, gold chicken, shadow hound, armory golem. The notes below are the earlier plan:
+lurker's slowing hit, and (Batch A, 2026-11-13) the ember brute's burning hit (4 s), the gold
+chicken (1 chicken in 40, its own look, a gold nugget about every 6000 ticks; switch "Gold
+chickens"), the shadow hound (wandering-trader copy, wolf body at 1.5x, tamed with bloody rotten
+flesh at 33%, healed with it or rotten flesh, 5 damage; spawns rarely in dark forests and inside
+the shadow vault) and the armory golem (wandering-trader copy, humanoid body at 1.3x, new
+iron-and-colosifite texture with a glowing aquite core, summoned with the golem core on a block,
+healed with iron ingots, 10 damage). Both follow their owner, fight what hurts them or what they
+hit, and sit or stand on the owner's click (switch "Companions"). Their sounds are the wolf's
+(pitch 0.7) and the iron golem's (0.8). **Still to do:** nothing in phase 3 but play-testing. A
+sitting pose would need the library. The notes below are the earlier plan:
 - Looks: a mod living type uses its template's model and texture (`mobs.rs`), so they look like
   zombies until `native_mob_submit` draws them. That hook draws block-model parts
   (`native_standalone_models` + `native_draw_model`), not a skinned mob. Make head, body, arm and
@@ -261,7 +279,7 @@ Trinkets already work **in the off hand** through vanilla attribute modifiers:
 - Backpack inventories, stored on the item.
 - Waystone discovery, naming and travel (costs experience by distance), and the recall charm
   teleport.
-- The golem core summoning the armory golem.
+- ~~The golem core summoning the armory golem.~~ Done in Batch A (through Armory Lib).
 - The soul jar filling from kills and turning into `soul_jar_full`.
 - The soul forge menu (phase 5).
 

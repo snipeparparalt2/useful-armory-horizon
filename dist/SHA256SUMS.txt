@@ -1,1 +1,1 @@
-c816088e2496c80d9e0e85946f62e9ae2ccbc570d39f71df6b9b473deffc6d30  useful_armory-0.1.7.hmod
+ac9d4c1c1fe6f2001cc268e980b409ed3a65826993d157b8982b28815cb30a7e  useful_armory-0.1.7.hmod

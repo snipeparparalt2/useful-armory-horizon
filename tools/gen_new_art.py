@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """New 0.1.7 art: trinkets, backpacks, golem core, soul jars, waystone, soul forge, gold chicken
-and the new mobs.
+and the new mobs (the armory golem among them).
 
 Usage:  python3 tools/gen_new_art.py content/assets/useful_armory/textures
 
@@ -754,6 +754,23 @@ SENTRY_MOB = dict(
 )
 
 
+# ------------------------------------------------------------------ armory golem (iron and colosifite, aquite core)
+GOLEM_PAL = P(**{'1': '2b2e35', '2': '575b65', '3': '868b95', '4': 'b6bbc4'}, o='b8641c', O='7a3d10',
+              k='1c1d22', **{'*': '8affe8', '+': '3fc6cf'})
+GOLEM_MOB = dict(
+    head_front=['44444444', '43333334', '3kkkkkk3', '3k*kk*k3', '3kkkkkk3', '33oooo33', '3o2222o3', '22222222'],
+    head_side=['44444443', '43333332', '33333332', '3333k332', '33333332', '3o333332', '33333332', '22222222'],
+    head_back=['44444444', '43333334', '33322333', '33333333', '33333333', '33o33o33', '33333333', '22222222'],
+    head_top='4',
+    body_front=['4OooooO4', '3o3333o3', '3o3++3o3', '3o+**+o3', '3o+**+o3', '3o3++3o3', '3o3333o3',
+                '2OooooO2', 'k222222k', '33k33k33', '33333333', '22222222'],
+    body_back=['4OooooO4', '3o3333o3', '33333333', '33k22k33', '33333333', '33k22k33', '33333333',
+               '2OooooO2', 'k222222k', '33333333', '33333333', '22222222'],
+    arm=['4444', '3oo3', '3333', '3k33', '3333', '2222', 'oOOo', '3333', '3333', '3k33', '2332', 'kkkk'],
+    leg=['3333', '3o33', '3333', '3333', '2222', 'oOOo', '3333', '33k3', '3333', '3333', '2222', 'kkkk'],
+)
+
+
 # ------------------------------------------------------------------ shadow hound (64x32 wolf layout)
 def shadow_hound():
     pal = P(k='07060c', d='17141f', m='2a2535', l='3e3650', h='564a70', n='050408',
@@ -778,6 +795,7 @@ MOBS = {
     'lost_pigman': (PIG_PAL, PIG_MOB),
     'vault_guardian': (VAULT_PAL, VAULT_MOB),
     'tower_sentry': (SENTRY_PAL, SENTRY_MOB),
+    'armory_golem': (GOLEM_PAL, GOLEM_MOB),
 }
 
 

@@ -8,8 +8,9 @@ A revival of my old Minecraft 1.12.2 mod for Horizon, with eight regular equipme
 - Animated Ultimate inventory icons; static multicolor worn Ultimate armor.
 - One `.hmod` download, installed from the mod browser like any content mod.
 - Optional: [Armory Lib](https://github.com/snipeparparalt2/armory_lib), a separate native library, adds what needs code: the coloured gear light,
-  set bonuses, sneak abilities, weapon effects and the new creatures' looks. Without it the items,
-  ores, creatures and places all still work.
+  set bonuses, sneak abilities, weapon effects, the new creatures' looks and sounds, shadow hounds
+  and armory golems that fight for you, and gold chickens. Without it the items, ores, creatures
+  and places all still work.
 
 **Target:** Horizon nightly `fdc87ae`, Minecraft data 26.3.
 

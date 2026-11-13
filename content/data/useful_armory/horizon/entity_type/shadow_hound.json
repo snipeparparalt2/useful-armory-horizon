@@ -1,0 +1,8 @@
+{
+  "template": "minecraft:wandering_trader",
+  "attributes": {
+    "minecraft:max_health": 24.0,
+    "minecraft:movement_speed": 0.32,
+    "minecraft:armor": 2.0
+  }
+}

@@ -138,8 +138,8 @@ pack.
 
 0.1.7 ships as one update. These parts are in progress, and the textures for most are already drawn:
 
-- [ ] New mobs: shade, tide lurker, ember brute and lost pigman, plus their own looks for the vault guardian and tower sentry
-- [ ] Gold chicken, a tameable shadow hound and the armory golem
+- [x] New mobs: shade, tide lurker, ember brute and lost pigman, plus their own looks for the vault guardian and tower sentry (looks and behaviour with Armory Lib)
+- [x] Gold chicken, a tameable shadow hound and the armory golem summoned with a golem core (with Armory Lib)
 - [ ] Trinkets (rings, charms, amulets), backpacks, waystones and the recall charm
 - [ ] Soul jar, soul forge upgrades, and charged greatsword and halberd attacks
 - [ ] Bosses (forge warden, pigman king, reaper) and the shadow citadel

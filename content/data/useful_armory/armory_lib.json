@@ -2,7 +2,7 @@
   "schema": 1,
   "page": {
     "title": "Useful Armory 0.1.7",
-    "description": "Glowing gear lights up the world; full armour sets give bonuses; sneak to vein mine, dig 3 x 3 or fell trees; hoes harvest an area; weapons have effects. Each part can be switched off here.",
+    "description": "Glowing gear lights up the world; full armour sets give bonuses; sneak to vein mine, dig 3 x 3 or fell trees; hoes harvest an area; weapons have effects; shadow hounds and armory golems fight for you; gold chickens lay nuggets. Each part can be switched off here.",
     "switches": [
       {
         "key": "glow",
@@ -31,6 +31,14 @@
       {
         "key": "weapon_effects",
         "label": "Weapon effects"
+      },
+      {
+        "key": "companions",
+        "label": "Companions"
+      },
+      {
+        "key": "gold_chickens",
+        "label": "Gold chickens"
       }
     ]
   },
@@ -109,6 +117,13 @@
   ],
   "mob_looks": [
     {
+      "kind": "useful_armory:armory_golem",
+      "rig": "humanoid",
+      "texture": "useful_armory:entity/armory_golem/armory_golem",
+      "scale": 1.3,
+      "emissive": "useful_armory:entity/armory_golem/armory_golem_e"
+    },
+    {
       "kind": "useful_armory:ember_brute",
       "rig": "zombie",
       "texture": "useful_armory:entity/ember_brute/ember_brute",
@@ -124,6 +139,13 @@
       "rig": "zombie",
       "texture": "useful_armory:entity/shade/shade",
       "emissive": "useful_armory:entity/shade/shade_e"
+    },
+    {
+      "kind": "useful_armory:shadow_hound",
+      "rig": "wolf",
+      "texture": "useful_armory:entity/shadow_hound/shadow_hound",
+      "scale": 1.5,
+      "emissive": "useful_armory:entity/shadow_hound/shadow_hound_e"
     },
     {
       "kind": "useful_armory:tide_lurker",
@@ -149,7 +171,8 @@
       "kind": "useful_armory:ember_brute",
       "no_conversion": true,
       "no_sunburn": true,
-      "fire_proof": true
+      "fire_proof": true,
+      "ignite_seconds": 4
     },
     {
       "kind": "useful_armory:lost_pigman",
@@ -183,6 +206,64 @@
       "kind": "useful_armory:vault_guardian",
       "no_conversion": true,
       "no_sunburn": true
+    }
+  ],
+  "mob_sounds": [
+    {
+      "kind": "useful_armory:armory_golem",
+      "ambient": "entity.iron_golem.repair",
+      "hurt": "entity.iron_golem.hurt",
+      "death": "entity.iron_golem.death",
+      "pitch": 0.8
+    },
+    {
+      "kind": "useful_armory:shadow_hound",
+      "ambient": "entity.wolf.growl",
+      "hurt": "entity.wolf.hurt",
+      "death": "entity.wolf.death",
+      "pitch": 0.7
+    }
+  ],
+  "companions": [
+    {
+      "kind": "useful_armory:armory_golem",
+      "setting": "companions",
+      "summon_with": "useful_armory:golem_core",
+      "heal_with": [
+        "minecraft:iron_ingot"
+      ],
+      "heal": 15.0,
+      "attack_damage": 10.0
+    },
+    {
+      "kind": "useful_armory:shadow_hound",
+      "setting": "companions",
+      "tame_with": [
+        "useful_armory:bloddyrottenflesh"
+      ],
+      "tame_chance": 0.33,
+      "heal_with": [
+        "useful_armory:bloddyrottenflesh",
+        "minecraft:rotten_flesh"
+      ],
+      "heal": 6.0,
+      "attack_damage": 5.0
+    }
+  ],
+  "mob_variants": [
+    {
+      "kind": "minecraft:chicken",
+      "name": "gold_chicken",
+      "one_in": 40,
+      "setting": "gold_chickens",
+      "drops": {
+        "item": "minecraft:gold_nugget",
+        "every_ticks": 6000
+      },
+      "look": {
+        "rig": "chicken",
+        "texture": "useful_armory:entity/chicken/gold_chicken"
+      }
     }
   ],
   "armor_sets": [
