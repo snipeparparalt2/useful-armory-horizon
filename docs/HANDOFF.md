@@ -289,14 +289,16 @@ Trinkets already work **in the off hand** through vanilla attribute modifiers:
 **Still to do:**
 - The soul forge menu (phase 5).
 
-- Trinkets: eight passive accessories (aquite ring, colosifite charm, emerald amulet, lapis
-  ring, obsidian charm, quartz ring, shadow amulet, and the tarnished ring relic restored into
-  a ring of luck). First version: active while in the hotbar or off hand. A dedicated
-  three-slot trinket screen only after the effects work.
-- Backpacks: 9, 18 and 27 slots; contents stored on the item.
-- Waystones: placeable, nameable teleport blocks discovered per player; travel costs
-  experience by distance. A recall charm trinket returns the player to bed or a chosen stone.
 - Give the six relics their uses (trinket and upgrade ingredients).
+
+How Armory Lib does them (library `v0.1.0-pre.5`): trinkets sit in a one-row chest menu of the
+player's own, kept in `<world>/armory_lib/trinkets/<uuid>.dat` (they stay through death); their
+modifiers are transient (`armory_lib:trinket/<n>`). A backpack carries only an id
+(`armory_lib:bag`); its contents are `<world>/armory_lib/backpacks/<id>.dat`, so a dropped or
+copied bag can't duplicate items. Waystones are `<world>/armory_lib/waystones.json`; a new one is
+named after its biome. Soul jars count `armory_lib:souls` and fill from melee kills only (Horizon's
+`native_mob_killed`). Server menus open a tick after the click, as the hub is out of reach during
+a player's own action. Single player runs an integrated server, so all of it works there.
 
 ### Phase 5: souls, upgrades, bosses, the big dungeon
 Suggested soul forge menu, to declare in `data/useful_armory/horizon/menu/soul_forge.json`
