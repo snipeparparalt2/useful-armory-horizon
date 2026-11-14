@@ -692,5 +692,28 @@
       ],
       "setting": "trinkets"
     }
+  ],
+  "sealed_doors": [
+    {
+      "blocks": [
+        "useful_armory:sealed_door"
+      ],
+      "key": "useful_armory:citadel_key",
+      "max_blocks": 64,
+      "sound": "minecraft:block.vault.open_shutter",
+      "locked": "Sealed. The citadel's jailer keeps the key"
+    }
+  ],
+  "structure_finders": [
+    {
+      "items": [
+        "useful_armory:faded_map_scrap"
+      ],
+      "structure": "useful_armory:shadow_citadel",
+      "name": "The citadel",
+      "radius": 32,
+      "cooldown_seconds": 3,
+      "not_found": "The markings lead nowhere you can reach"
+    }
   ]
 }
