@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:dripstone_caves"
+  ],
+  "spawners": [
+    {
+      "type": "useful_armory:ruincoil",
+      "weight": 2,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

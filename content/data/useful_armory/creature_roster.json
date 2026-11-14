@@ -1,0 +1,140 @@
+{
+  "mob_looks": [
+    {
+      "kind": "useful_armory:aquite_reefclaw",
+      "rig": "custom",
+      "model": "data/useful_armory/models/entity/aquite_reefclaw.json",
+      "texture": "useful_armory:entity/aquite_reefclaw/aquite_reefclaw",
+      "emissive": "useful_armory:entity/aquite_reefclaw/aquite_reefclaw_e",
+      "scale": 0.8
+    },
+    {
+      "kind": "useful_armory:cinderback",
+      "rig": "custom",
+      "model": "data/useful_armory/models/entity/cinderback.json",
+      "texture": "useful_armory:entity/cinderback/cinderback",
+      "emissive": "useful_armory:entity/cinderback/cinderback_e",
+      "scale": 0.8
+    },
+    {
+      "kind": "useful_armory:veilray",
+      "rig": "custom",
+      "model": "data/useful_armory/models/entity/veilray.json",
+      "texture": "useful_armory:entity/veilray/veilray",
+      "emissive": "useful_armory:entity/veilray/veilray_e",
+      "scale": 0.8
+    },
+    {
+      "kind": "useful_armory:prismwing",
+      "rig": "custom",
+      "model": "data/useful_armory/models/entity/prismwing.json",
+      "texture": "useful_armory:entity/prismwing/prismwing",
+      "emissive": "useful_armory:entity/prismwing/prismwing_e",
+      "scale": 0.8
+    },
+    {
+      "kind": "useful_armory:ruincoil",
+      "rig": "custom",
+      "model": "data/useful_armory/models/entity/ruincoil.json",
+      "texture": "useful_armory:entity/ruincoil/ruincoil",
+      "emissive": "useful_armory:entity/ruincoil/ruincoil_e",
+      "scale": 0.8
+    },
+    {
+      "kind": "useful_armory:hollowhart",
+      "rig": "custom",
+      "model": "data/useful_armory/models/entity/hollowhart.json",
+      "texture": "useful_armory:entity/hollowhart/hollowhart",
+      "emissive": "useful_armory:entity/hollowhart/hollowhart_e",
+      "scale": 0.85
+    }
+  ],
+  "mob_rules": [
+    {
+      "kind": "useful_armory:aquite_reefclaw",
+      "no_conversion": true,
+      "no_sunburn": true,
+      "behavior": "hunter",
+      "dimensions": [
+        1.3,
+        1.1
+      ]
+    },
+    {
+      "kind": "useful_armory:cinderback",
+      "no_conversion": true,
+      "no_sunburn": true,
+      "behavior": "hunter",
+      "dimensions": [
+        1.3,
+        1.1
+      ],
+      "fire_proof": true
+    },
+    {
+      "kind": "useful_armory:veilray",
+      "no_conversion": true,
+      "no_sunburn": true,
+      "behavior": "flying",
+      "dimensions": [
+        1.3,
+        0.7
+      ]
+    },
+    {
+      "kind": "useful_armory:prismwing",
+      "no_conversion": true,
+      "no_sunburn": true,
+      "behavior": "flying",
+      "dimensions": [
+        1.3,
+        0.7
+      ]
+    },
+    {
+      "kind": "useful_armory:ruincoil",
+      "no_conversion": true,
+      "no_sunburn": true,
+      "behavior": "hunter",
+      "dimensions": [
+        1.2,
+        0.6
+      ],
+      "on_hit": [
+        {
+          "effect": "minecraft:slowness",
+          "ticks": 40,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "kind": "useful_armory:hollowhart",
+      "no_conversion": true,
+      "no_sunburn": true,
+      "behavior": "neutral",
+      "dimensions": [
+        0.8,
+        1.9
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "items": [
+        "useful_armory:cindermaul"
+      ],
+      "fire_ticks": 60,
+      "splash": {
+        "radius": 1.5,
+        "share": 0.25
+      }
+    },
+    {
+      "items": [
+        "useful_armory:veilblade"
+      ],
+      "backstab": 1.5
+    }
+  ]
+}

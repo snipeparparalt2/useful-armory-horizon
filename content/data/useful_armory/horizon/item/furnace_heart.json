@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:amethyst_shard",
+  "components": {
+    "minecraft:item_model": "useful_armory:furnace_heart",
+    "minecraft:item_name": {
+      "translate": "item.useful_armory.furnace_heart"
+    },
+    "!minecraft:cooking_fuel": {},
+    "!minecraft:repairable": {}
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:amethyst_shard",
+  "components": {
+    "minecraft:item_model": "useful_armory:tidal_pincer",
+    "minecraft:item_name": {
+      "translate": "item.useful_armory.tidal_pincer"
+    },
+    "!minecraft:cooking_fuel": {},
+    "!minecraft:repairable": {}
+  }
+}

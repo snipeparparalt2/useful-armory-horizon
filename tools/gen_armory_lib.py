@@ -371,5 +371,15 @@ def build():
 
 if __name__ == "__main__":
     out = ROOT / "content/data" / NS / "armory_lib.json"
-    out.write_text(json.dumps(build(), indent=2) + "\n", newline="\n")
+    made = build()
+    roster = out.with_name("creature_roster.json")
+    if roster.exists():
+        for section, entries in json.loads(roster.read_text()).items():
+            if section == "weapons":
+                items = {item for entry in entries for item in entry["items"]}
+                made[section] = [entry for entry in made.get(section, []) if not items.intersection(entry.get("items", []))] + entries
+            else:
+                kinds = {entry["kind"] for entry in entries}
+                made[section] = [entry for entry in made.get(section, []) if entry.get("kind") not in kinds] + entries
+    out.write_text(json.dumps(made, indent=2) + "\n", newline="\n")
     print(out.relative_to(ROOT))

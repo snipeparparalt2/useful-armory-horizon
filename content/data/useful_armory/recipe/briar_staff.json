@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "useful_armory",
+  "pattern": [
+    " DD",
+    " MD",
+    "S  "
+  ],
+  "key": {
+    "D": "useful_armory:heartwood_core",
+    "M": "minecraft:emerald",
+    "S": "useful_armory:antler_fragment"
+  },
+  "result": {
+    "id": "useful_armory:briar_staff",
+    "count": 1
+  }
+}

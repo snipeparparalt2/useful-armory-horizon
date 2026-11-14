@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:amethyst_shard",
+  "components": {
+    "minecraft:item_model": "useful_armory:prismatic_wing_shard",
+    "minecraft:item_name": {
+      "translate": "item.useful_armory.prismatic_wing_shard"
+    },
+    "!minecraft:cooking_fuel": {},
+    "!minecraft:repairable": {}
+  }
+}
