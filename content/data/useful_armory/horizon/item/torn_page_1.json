@@ -1,0 +1,40 @@
+{
+  "template": "minecraft:iron_ingot",
+  "components": {
+    "minecraft:item_model": "useful_armory:torn_page_1",
+    "minecraft:item_name": {
+      "translate": "item.useful_armory.torn_page_1"
+    },
+    "!minecraft:cooking_fuel": {},
+    "!minecraft:repairable": {},
+    "minecraft:lore": [
+      {
+        "text": "We raised the citadel below the roots",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "of the world, so the dead would have a",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "door. Each soul that passed paid the",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "Keeper a toll.",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "Page 1 of 6",
+        "color": "dark_gray",
+        "italic": false
+      }
+    ]
+  },
+  "max_stack_size": 16,
+  "rarity": "uncommon"
+}

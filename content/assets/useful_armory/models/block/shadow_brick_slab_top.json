@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "useful_armory:block/shadow_bricks",
+    "top": "useful_armory:block/shadow_bricks",
+    "side": "useful_armory:block/shadow_bricks"
+  }
+}

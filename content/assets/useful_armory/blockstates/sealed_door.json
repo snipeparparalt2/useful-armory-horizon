@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "part=panel": {
+      "model": "useful_armory:block/sealed_door_panel"
+    },
+    "part=seal": {
+      "model": "useful_armory:block/sealed_door_seal"
+    }
+  }
+}

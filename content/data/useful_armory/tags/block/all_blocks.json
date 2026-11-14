@@ -10,6 +10,19 @@
     "useful_armory:deepslate_colosifite_ore",
     "useful_armory:deepslate_shadow_ore",
     "useful_armory:waystone",
-    "useful_armory:soul_forge"
+    "useful_armory:soul_forge",
+    "useful_armory:shadow_bricks",
+    "useful_armory:cracked_shadow_bricks",
+    "useful_armory:chiseled_shadow_bricks",
+    "useful_armory:mossy_shadow_bricks",
+    "useful_armory:shadow_brick_stairs",
+    "useful_armory:shadow_brick_slab",
+    "useful_armory:shadow_brick_wall",
+    "useful_armory:shadow_rune_bricks",
+    "useful_armory:shadow_rune_pillar",
+    "useful_armory:soul_cage",
+    "useful_armory:bone_pile",
+    "useful_armory:shackles",
+    "useful_armory:sealed_door"
   ]
 }

@@ -1,0 +1,90 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "side": "useful_armory:block/shadow_rune_pillar_side",
+    "end": "useful_armory:block/shadow_rune_pillar_top",
+    "glow_side": "useful_armory:block/shadow_rune_pillar_side_glow",
+    "glow_end": "useful_armory:block/shadow_rune_pillar_top_glow",
+    "particle": "useful_armory:block/shadow_rune_pillar_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#end",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#end",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#side",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
+        }
+      }
+    },
+    {
+      "from": [
+        -0.005,
+        -0.005,
+        -0.005
+      ],
+      "to": [
+        16.005,
+        16.005,
+        16.005
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "down": {
+          "texture": "#glow_end",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#glow_end",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#glow_side",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#glow_side",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#glow_side",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#glow_side",
+          "cullface": "west"
+        }
+      }
+    }
+  ]
+}

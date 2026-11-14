@@ -1,0 +1,85 @@
+{
+  "template": "minecraft:small_amethyst_bud",
+  "properties": {
+    "hardness": 1.5,
+    "light": 0,
+    "sounds": "minecraft:iron_chain"
+  },
+  "item": true,
+  "components": {
+    "minecraft:item_model": "useful_armory:shackles",
+    "minecraft:item_name": {
+      "translate": "block.useful_armory.shackles"
+    },
+    "minecraft:max_stack_size": 64,
+    "minecraft:rarity": "common"
+  },
+  "shapes": {
+    "property": "facing",
+    "values": {
+      "south": [
+        [
+          0.1875,
+          0.125,
+          0,
+          0.8125,
+          0.875,
+          0.3125
+        ]
+      ],
+      "north": [
+        [
+          0.1875,
+          0.125,
+          0.6875,
+          0.8125,
+          0.875,
+          1
+        ]
+      ],
+      "east": [
+        [
+          0,
+          0.125,
+          0.1875,
+          0.3125,
+          0.875,
+          0.8125
+        ]
+      ],
+      "west": [
+        [
+          0.6875,
+          0.125,
+          0.1875,
+          1,
+          0.875,
+          0.8125
+        ]
+      ],
+      "up": [
+        [
+          0,
+          0,
+          0,
+          1,
+          0.125,
+          1
+        ]
+      ],
+      "down": [
+        [
+          0.25,
+          0.125,
+          0.25,
+          0.75,
+          1,
+          0.75
+        ]
+      ]
+    }
+  },
+  "collision_shapes": {
+    "default": []
+  }
+}

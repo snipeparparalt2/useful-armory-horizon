@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "useful_armory:block/shackles_wall"
+    },
+    "facing=west": {
+      "model": "useful_armory:block/shackles_wall",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "useful_armory:block/shackles_wall",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "useful_armory:block/shackles_wall",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "useful_armory:block/shackles_floor"
+    },
+    "facing=down": {
+      "model": "useful_armory:block/shackles_ceiling"
+    }
+  }
+}

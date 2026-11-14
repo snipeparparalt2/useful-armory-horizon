@@ -1,0 +1,16 @@
+{
+  "group": "useful_armory",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NCN",
+    "N N"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "C": "minecraft:iron_chain"
+  },
+  "result": {
+    "id": "useful_armory:shackles",
+    "count": 1
+  }
+}

@@ -10,6 +10,10 @@
     "minecraft:lore": [
       {
         "text": "Most of the markings have worn away"
+      },
+      {
+        "text": "Right-click: it points to the nearest shadow citadel",
+        "color": "gray"
       }
     ]
   },

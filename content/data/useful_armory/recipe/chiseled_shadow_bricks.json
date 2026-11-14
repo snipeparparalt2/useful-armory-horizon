@@ -1,0 +1,15 @@
+{
+  "group": "useful_armory",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "S"
+  ],
+  "key": {
+    "S": "useful_armory:shadow_brick_slab"
+  },
+  "result": {
+    "id": "useful_armory:chiseled_shadow_bricks",
+    "count": 1
+  }
+}

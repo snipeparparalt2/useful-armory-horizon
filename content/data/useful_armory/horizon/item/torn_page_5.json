@@ -1,0 +1,35 @@
+{
+  "template": "minecraft:iron_ingot",
+  "components": {
+    "minecraft:item_model": "useful_armory:torn_page_5",
+    "minecraft:item_name": {
+      "translate": "item.useful_armory.torn_page_5"
+    },
+    "!minecraft:cooking_fuel": {},
+    "!minecraft:repairable": {},
+    "minecraft:lore": [
+      {
+        "text": "The Keeper is no man now. He took a",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "scythe from the forge masters and named",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "himself the Reaper of the Vigil.",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "Page 5 of 6",
+        "color": "dark_gray",
+        "italic": false
+      }
+    ]
+  },
+  "max_stack_size": 16,
+  "rarity": "uncommon"
+}

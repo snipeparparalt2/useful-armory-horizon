@@ -1,0 +1,35 @@
+{
+  "template": "minecraft:iron_ingot",
+  "components": {
+    "minecraft:item_model": "useful_armory:torn_page_4",
+    "minecraft:item_name": {
+      "translate": "item.useful_armory.torn_page_4"
+    },
+    "!minecraft:cooking_fuel": {},
+    "!minecraft:repairable": {},
+    "minecraft:lore": [
+      {
+        "text": "We broke the bridges over the abyss so",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "nothing below could cross. The fire ate",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "the stones. It is still hungry.",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "Page 4 of 6",
+        "color": "dark_gray",
+        "italic": false
+      }
+    ]
+  },
+  "max_stack_size": 16,
+  "rarity": "uncommon"
+}

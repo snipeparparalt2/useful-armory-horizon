@@ -1,0 +1,133 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bone": "useful_armory:block/bone_pile_bone",
+    "skull": "useful_armory:block/bone_pile_skull",
+    "particle": "useful_armory:block/bone_pile_bone"
+  },
+  "elements": [
+    {
+      "from": [
+        4.791311881149965,
+        0.0,
+        11.451276455677146
+      ],
+      "to": [
+        10.791311881149966,
+        1.5,
+        12.951276455677146
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bone"
+        },
+        "up": {
+          "texture": "#bone"
+        },
+        "north": {
+          "texture": "#bone"
+        },
+        "south": {
+          "texture": "#bone"
+        },
+        "east": {
+          "texture": "#bone"
+        },
+        "west": {
+          "texture": "#bone"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.791311881149965,
+          0.0,
+          12.201276455677146
+        ]
+      }
+    },
+    {
+      "from": [
+        2.7467562436693393,
+        0.0,
+        9.54831415382556
+      ],
+      "to": [
+        11.746756243669338,
+        1.5,
+        11.04831415382556
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bone"
+        },
+        "up": {
+          "texture": "#bone"
+        },
+        "north": {
+          "texture": "#bone"
+        },
+        "south": {
+          "texture": "#bone"
+        },
+        "east": {
+          "texture": "#bone"
+        },
+        "west": {
+          "texture": "#bone"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          7.246756243669339,
+          0.0,
+          10.29831415382556
+        ]
+      }
+    },
+    {
+      "from": [
+        2.192423296143886,
+        0.0,
+        8.033103744618401
+      ],
+      "to": [
+        10.192423296143886,
+        1.5,
+        9.533103744618401
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bone"
+        },
+        "up": {
+          "texture": "#bone"
+        },
+        "north": {
+          "texture": "#bone"
+        },
+        "south": {
+          "texture": "#bone"
+        },
+        "east": {
+          "texture": "#bone"
+        },
+        "west": {
+          "texture": "#bone"
+        }
+      },
+      "rotation": {
+        "angle": 22.5,
+        "axis": "y",
+        "origin": [
+          6.192423296143886,
+          0.0,
+          8.783103744618401
+        ]
+      }
+    }
+  ]
+}
