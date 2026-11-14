@@ -174,6 +174,8 @@ def check_places(places, built):
                 if piece.in_bounds(x + dx, y + dy, z + dz):
                     problems.append(f"{key} jigsaw at {(x, y, z)} faces {front} into its own piece; "
                                     f"connectors sit in the outer layer facing out")
+    # A place may name chest tables its own generator writes (the shadow citadel's, Batch C).
+    own_tables = {t for place in places for t in place.get("loot_tables", ())}
     for key, piece in built.items():
         for (x, y, z), (b, nbt) in sorted(piece.cells.items()):
             if not nbt:
@@ -181,10 +183,12 @@ def check_places(places, built):
             table = nbt.get("LootTable")
             if table:
                 stem = table.split("chests/", 1)[-1]
-                if not table.startswith(f"{NS}:chests/") or stem not in CHESTS:
+                if not table.startswith(f"{NS}:chests/") or (stem not in CHESTS and stem not in own_tables):
                     problems.append(f"{key} {(x, y, z)}: loot table {table} is not one of CHESTS")
             entity = nbt.get("SpawnData", {}).get("entity", {}).get("id")
-            if entity and entity.startswith(NS + ":") and entity.split(":")[1] not in MOBS:
+            # a creature another generator declares (Batch C's) counts once its file exists
+            if (entity and entity.startswith(NS + ":") and entity.split(":")[1] not in MOBS
+                    and not (DATA / "horizon/entity_type" / f"{entity.split(':')[1]}.json").is_file()):
                 problems.append(f"{key} {(x, y, z)}: spawner mob {entity} is not one of MOBS")
     return problems
 
@@ -679,6 +683,8 @@ def main():
     # ---- Batch C: soul pool and charged attacks ----
     # ---- Batch C: creatures and bosses ----
     # ---- Batch C: citadel, door and map scrap ----
+    import gen_batchc_citadel
+    gen_batchc_citadel.main()
     for name, count in made.items():
         print(f"structure {name}: {count} blocks")
     print(f"{len(RELICS)} relics, {len(DEEPSLATE_ORES)} deepslate ores, {len(MOBS)} mob types, "
