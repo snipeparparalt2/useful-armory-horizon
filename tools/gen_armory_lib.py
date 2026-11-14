@@ -366,6 +366,14 @@ def build():
         "bosses": bosses(),
         "boss_triggers": boss_triggers(),
         # ---- Batch C: citadel, door and map scrap ----
+        # A citadel key opens a whole gate of sealed door blocks; the faded map scrap says the way
+        # to the nearest shadow citadel (Armory Lib's citadel.rs).
+        "sealed_doors": [{"blocks": blocks("sealed_door"), "key": ids("citadel_key")[0], "max_blocks": 64,
+                          "sound": "minecraft:block.vault.open_shutter",
+                          "locked": "Sealed. The citadel's jailer keeps the key"}],
+        "structure_finders": [{"items": ids("faded_map_scrap"), "structure": f"{NS}:shadow_citadel",
+                               "name": "The citadel", "radius": 32, "cooldown_seconds": 3,
+                               "not_found": "The markings lead nowhere you can reach"}],
     }
 
 

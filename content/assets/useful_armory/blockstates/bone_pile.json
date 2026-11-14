@@ -1,0 +1,72 @@
+{
+  "variants": {
+    "pickles=1": [
+      {
+        "model": "useful_armory:block/bone_pile_1"
+      },
+      {
+        "model": "useful_armory:block/bone_pile_1",
+        "y": 90
+      },
+      {
+        "model": "useful_armory:block/bone_pile_1",
+        "y": 180
+      },
+      {
+        "model": "useful_armory:block/bone_pile_1",
+        "y": 270
+      }
+    ],
+    "pickles=2": [
+      {
+        "model": "useful_armory:block/bone_pile_2"
+      },
+      {
+        "model": "useful_armory:block/bone_pile_2",
+        "y": 90
+      },
+      {
+        "model": "useful_armory:block/bone_pile_2",
+        "y": 180
+      },
+      {
+        "model": "useful_armory:block/bone_pile_2",
+        "y": 270
+      }
+    ],
+    "pickles=3": [
+      {
+        "model": "useful_armory:block/bone_pile_3"
+      },
+      {
+        "model": "useful_armory:block/bone_pile_3",
+        "y": 90
+      },
+      {
+        "model": "useful_armory:block/bone_pile_3",
+        "y": 180
+      },
+      {
+        "model": "useful_armory:block/bone_pile_3",
+        "y": 270
+      }
+    ],
+    "pickles=4": [
+      {
+        "model": "useful_armory:block/bone_pile_4"
+      },
+      {
+        "model": "useful_armory:block/bone_pile_4",
+        "y": 90
+      },
+      {
+        "model": "useful_armory:block/bone_pile_4",
+        "y": 180
+      },
+      {
+        "model": "useful_armory:block/bone_pile_4",
+        "y": 270
+      }
+    ]
+  }
+}

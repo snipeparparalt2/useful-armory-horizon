@@ -1,0 +1,35 @@
+{
+  "template": "minecraft:iron_ingot",
+  "components": {
+    "minecraft:item_model": "useful_armory:torn_page_6",
+    "minecraft:item_name": {
+      "translate": "item.useful_armory.torn_page_6"
+    },
+    "!minecraft:cooking_fuel": {},
+    "!minecraft:repairable": {},
+    "minecraft:lore": [
+      {
+        "text": "Behind his throne lies all he took. Who",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "carries it out becomes the next Keeper,",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "or the next soul in a cage.",
+        "color": "gray",
+        "italic": true
+      },
+      {
+        "text": "Page 6 of 6",
+        "color": "dark_gray",
+        "italic": false
+      }
+    ]
+  },
+  "max_stack_size": 16,
+  "rarity": "uncommon"
+}

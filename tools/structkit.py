@@ -243,6 +243,7 @@ NOT_SOLID_EXACT = {
     "redstone_wire", "repeater", "comparator", "lever", "tripwire", "tripwire_hook",
     "daylight_detector", "sculk_sensor", "calibrated_sculk_sensor", "sculk_shrieker",
     "decorated_pot", "heavy_core", "dried_ghast", "creaking_heart_placeholder",
+    "soul_cage", "bone_pile", "shackles",                    # the shadow citadel's (ours)
     # not full for connection purposes (vanilla's isExceptionForConnection)
     "pumpkin", "carved_pumpkin", "jack_o_lantern", "melon",
 }
@@ -906,10 +907,18 @@ class Piece:
         if name.startswith(NS + ":"):
             if name not in known_mod_blocks:
                 return f"unknown mod block {name}"
-            return f"{name} has no properties, got {props}" if props else None
-        if name not in schema:
+            if not props:
+                return None
+            # A mod block's states are its template's plus the ones it declares (Horizon copies
+            # them), so our stairs, slabs and walls validate as their templates do.
+            allowed = _mod_block_states(name, schema)
+            if allowed is None:
+                return f"{name} has no properties, got {props}"
+        elif name not in schema:
             return f"unknown block {name}"
-        allowed, errors = schema[name], []
+        else:
+            allowed = schema[name]
+        errors = []
         for k, v in props.items():
             if k not in allowed:
                 errors.append(f"no property {k}")
@@ -984,6 +993,19 @@ class Piece:
         for blk in root["blocks"]:
             p.cells[tuple(blk["pos"])] = (strings[blk["state"]], blk.get("nbt"))
         return p
+
+
+def _mod_block_states(name, schema):
+    """The state properties of our block `name`: its template's (from the schema) and the ones
+    its file declares (`state_properties`), or None when it has neither."""
+    path = DATA / "horizon/block" / f"{name.split(':', 1)[1]}.json"
+    if not path.is_file():
+        return None
+    decl = json.loads(path.read_text())
+    allowed = dict(schema.get(decl.get("template", ""), {}))
+    for prop, spec in decl.get("state_properties", {}).items():
+        allowed[prop] = ["false", "true"] if spec.get("type") == "boolean" else list(spec.get("values", []))
+    return allowed or None
 
 
 def load_schema(path):

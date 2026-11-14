@@ -1,0 +1,15 @@
+{
+  "group": "useful_armory",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "R",
+    "R"
+  ],
+  "key": {
+    "R": "useful_armory:shadow_rune_bricks"
+  },
+  "result": {
+    "id": "useful_armory:shadow_rune_pillar",
+    "count": 2
+  }
+}

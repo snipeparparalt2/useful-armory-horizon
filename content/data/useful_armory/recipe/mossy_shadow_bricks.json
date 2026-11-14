@@ -1,0 +1,12 @@
+{
+  "group": "useful_armory",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "useful_armory:shadow_bricks",
+    "minecraft:vine"
+  ],
+  "result": {
+    "id": "useful_armory:mossy_shadow_bricks",
+    "count": 1
+  }
+}

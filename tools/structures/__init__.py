@@ -31,7 +31,7 @@ PLACE keys (see tools/structures/crypt.py for a jigsaw example):
 """
 from . import (aquite_shrine, armory_blacksmith, bandit_fort, colosifite_watchtower, crypt,
                forgotten_armory, infested_mine, miners_cache, pigman_outpost, ruined_forge,
-               shadow_vault, wanderers_camp)
+               shadow_citadel, shadow_vault, wanderers_camp)
 
 MODULES = [
     ruined_forge,
@@ -46,6 +46,7 @@ MODULES = [
     bandit_fort,
     infested_mine,
     crypt,
+    shadow_citadel,
 ]
 
 

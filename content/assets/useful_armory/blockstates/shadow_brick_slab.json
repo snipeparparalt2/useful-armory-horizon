@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "useful_armory:block/shadow_brick_slab"
+    },
+    "type=top": {
+      "model": "useful_armory:block/shadow_brick_slab_top"
+    },
+    "type=double": {
+      "model": "useful_armory:block/shadow_bricks"
+    }
+  }
+}

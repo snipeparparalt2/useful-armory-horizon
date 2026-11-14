@@ -1,9 +1,12 @@
 """Forgotten armory: a buried arsenal about 30 blocks under a ruined gatehouse (rare). Brief:
 docs/design/places.md section 8.
 
-One surface-anchored piece, 41 x 35 x 25: the armory is y 0..11, the ground layer is
+One surface-anchored piece, 48 x 35 x 41: the armory is y 0..11, the ground layer is
 y = GROUND, and from the head of its old entrance stair a dog-leg stair climbs a stone shaft
 (x 33..40) to a roofless gatehouse on the surface, so the place can be seen and entered.
+South-east of it (x 29..47, z 15..40, Batch C) lies the warden's forge, the forge warden's boss
+room, reached by a passage from the east end of the hall's south aisle; the warden's seal is in
+the middle of its floor (docs/design/batch-c.md).
 
 Plan of the armory (x east, z south; 33 x 12 x 25 on its own):
 
@@ -30,7 +33,7 @@ from structkit import AIR, NS, Piece, ccw, state
 W, H, D = 33, 12, 25                  # the armory on its own
 GROUND = 30                           # the ground layer: ~18 blocks of rock over the armory
 FLIGHTS = 6                           # the shaft's stair: 6 flights of 4 from y 7 to y 31
-PW, PH = 41, GROUND + 5               # the whole piece
+PW, PH, PD = 48, GROUND + 5, 41       # the whole piece (the warden's forge widened it)
 HALL = (6, 7, 26, 17)                 # interior x0, z0, x1, z1
 PILLAR_X = (8, 12, 16, 20, 24)
 PILLAR_Z = (9, 15)
@@ -114,10 +117,11 @@ def _beams(p, box, y, axis_z=True, every=3, wood="spruce"):
 
 
 def build():
-    p = Piece("forgotten_armory", PW, PH, D, "armory_entry")
+    p = Piece("forgotten_armory", PW, PH, PD, "armory_entry")
     p.paste(_armory(), 0, 0, 0)
     _shaft(p)
     _gatehouse(p)
+    _warden_forge(p)
     return p
 
 
@@ -606,7 +610,7 @@ def _gatehouse(p):
     wall = _masonry(p)
     ground = p.mix(("minecraft:coarse_dirt", 4), ("minecraft:gravel", 2), (state("minecraft:grass_block", snowy="false"), 3),
                    ("minecraft:mossy_cobblestone", 1), ("minecraft:cobblestone", 1))
-    for x in range(24, PW):                                # a worn patch round the ruin
+    for x in range(24, 41):                                # a worn patch round the ruin
         for z in range(4, 21):
             if not (33 <= x <= 40 and 10 <= z <= 14):
                 d = max(abs(x - 36) - 5, abs(z - 12) - 4, 0)
@@ -646,6 +650,122 @@ def _gatehouse(p):
             p.set(x - (1 if f == "west" else 0), y, z - (1 if f == "north" else 0), state("minecraft:vine", east="true", north="false", south="false", up="false", west="false") if f == "west" else state("minecraft:vine", south="true", north="false", east="false", up="false", west="false"))
     p.set(34, g + 1, 10, "minecraft:mossy_cobblestone")
     p.lantern(32, g + 1, 13)
+
+
+# ------------------------------------------------------------------ the warden's forge
+WARDEN = (31, 17, 45, 38)            # interior x0, z0, x1, z1 (floor y 1, like the hall)
+WCX, WCZ = 38, 28                    # the seal
+
+
+def _warden_forge(p):
+    """The forge warden's room (Batch C), 15 x 22 inside: the armory's master forge. A great
+    hearth across the north end (blast furnaces round a lava basin behind iron bars, a brick
+    hood), four pillars, anvils and quench troughs along the walls, the warden's seal in a ring
+    of iron and colosifite in the middle of the floor, and at the south end the forge master's
+    unfinished golem on a dais with the room's chest behind it. The way in is a passage from
+    the east end of the hall's south aisle, through rubble from the fallen vault."""
+    from structures.shadow_citadel import seal
+    x0, z0, x1, z1 = WARDEN
+    wall = _masonry(p)
+    for x, y, z in Piece.box_cells((x0 - 2, 0, z0 - 2, x1 + 2, 12, z1 + 2)):
+        p.set(x, y, z, wall())
+    p.clear((x0, 2, z0, x1, 9, z1))
+    floor = p.mix(("minecraft:polished_andesite", 3), ("minecraft:stone_bricks", 3),
+                  ("minecraft:cracked_stone_bricks", 2), ("minecraft:tuff_bricks", 2))
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            edge = x in (x0, x1) or z in (z0, z1)
+            p.set(x, 1, z, "minecraft:polished_andesite" if edge else floor())
+    # vault: corbels on the walls, a ribbed crown, soul lanterns from the ribs
+    for x in range(x0, x1 + 1):
+        for z in range(z0, z1 + 1):
+            fz = "north" if z == z0 else "south" if z == z1 else None
+            fx = "west" if x == x0 else "east" if x == x1 else None
+            if fz and fx:
+                p.stairs(x, 9, z, "stone_bricks", fz, half="top", shape=_corner(fz, fx, "inner"))
+            elif fz or fx:
+                p.stairs(x, 9, z, "stone_bricks", fz or fx, half="top")
+    for z in range(z0 + 3, z1, 5):
+        for x in range(x0, x1 + 1):
+            p.set(x, 10, z, "minecraft:polished_andesite")
+        p.set(WCX, 10, z, COLOS)
+        p.hanging_lantern(WCX, 9, z, chain=0, soul=True)
+    # the seal in a ring of iron and colosifite, anvils round it
+    for x in range(WCX - 2, WCX + 3):
+        for z in range(WCZ - 2, WCZ + 3):
+            r = max(abs(x - WCX), abs(z - WCZ))
+            p.set(x, 1, z, {0: "minecraft:polished_andesite", 1: "minecraft:iron_block",
+                            2: COLOS if (x + z) % 2 else "minecraft:chiseled_stone_bricks"}[r])
+    p.set(WCX, 1, WCZ, seal("forge_warden_seal"))
+    for x, z, f in ((WCX - 4, WCZ, "north"), (WCX + 4, WCZ, "south"), (WCX, WCZ - 5, "east"), (WCX, WCZ + 5, "west")):
+        p.set(x, 2, z, f"minecraft:anvil[facing={f}]")
+    # pillars
+    for x, z in ((34, 22), (42, 22), (34, 33), (42, 33)):
+        p.set(x, 2, z, "minecraft:chiseled_stone_bricks")
+        p.fill(x, 3, z, x, 8, z, "minecraft:polished_andesite")
+        p.set(x, 5, z, COLOS_ORE)
+        p.set(x, 9, z, "minecraft:chiseled_stone_bricks")
+    # the great hearth across the north end
+    for x in range(x0 + 2, x1 + 1):                          # (the way in comes in at its west end)
+        p.set(x, 2, z0, "minecraft:bricks")
+        for y in range(6, 9):
+            p.set(x, y, z0, "minecraft:bricks")
+            p.set(x, y, z0 + 1, "minecraft:bricks" if y > 6 else AIR)
+        p.stairs(x, 6, z0 + 1, "brick", "north", half="top")
+    for x in range(35, 42):                                  # the lava basin behind bars
+        p.set(x, 1, z0 - 1, "minecraft:stone_bricks")
+        p.set(x, 2, z0 - 1, "minecraft:lava[level=0]")
+        p.set(x, 2, z0, AIR)
+        p.bars(x, 2, z0)
+        p.bars(x, 3, z0)
+        p.set(x, 3, z0 - 1, "minecraft:stone_bricks")
+    for x in (33, 34, 42, 43):
+        p.set(x, 2, z0, f"minecraft:blast_furnace[facing=south,lit={'true' if x in (34, 42) else 'false'}]")
+        p.set(x, 3, z0, "minecraft:polished_andesite")
+    p.set(x1, 2, z0 + 2, "minecraft:smithing_table")
+    p.set(x1, 2, z0 + 1, "minecraft:grindstone[face=floor,facing=west]")
+    # anvils, quench troughs and racks along the side walls
+    for z in (21, 26, 31, 36):
+        p.set(x0, 2, z, "minecraft:water_cauldron[level=3]")
+        p.set(x1, 2, z, f"minecraft:{p.rnd.choice(('anvil', 'chipped_anvil', 'damaged_anvil'))}[facing=north]")
+    _rack_x(p, x0, 23, 24, "west")
+    _rack_x(p, x1, 28, 30, "east")
+    for z in (29, 30):
+        p.set(x0, 2, z, COLOS if z == 29 else "minecraft:iron_block")
+    # the forge master's last work: a headless golem of iron and colosifite on a dais
+    for x in range(35, 42):
+        for z in (36, 37, 38):
+            p.set(x, 2, z, "minecraft:polished_andesite")
+        p.stairs(x, 2, 35, "stone_bricks", "north")
+    for y, b in ((3, "minecraft:iron_block"), (4, COLOS), (5, "minecraft:iron_block")):
+        p.set(WCX, y, 37, b)
+    p.set(WCX - 1, 5, 37, "minecraft:iron_block")
+    p.set(WCX + 1, 5, 37, "minecraft:iron_block")
+    p.set(WCX - 1, 4, 37, "minecraft:iron_bars")
+    p.set(WCX + 1, 4, 37, "minecraft:iron_bars")
+    p.chest(WCX, 3, 38, TABLE, "north")
+    for x in (36, 40):
+        p.candle(x, 3, 37, "yellow", candles=3)
+    # the way in: a passage from the hall's south aisle, clear of the fallen vault's rubble
+    for x in range(26, x0):
+        for z in (16, 17):
+            p.set(x, 1, z, "minecraft:polished_andesite")
+            for y in range(2, 5):
+                p.set(x, y, z, AIR)
+        for z in (15, 18):
+            if x >= 28:
+                for y in range(1, 6):
+                    p.set(x, y, z, wall())
+        if x >= 28:
+            for z in (16, 17):
+                p.set(x, 5, z, wall())
+    p.stairs(27, 5, 16, "stone_bricks", "north", half="top")
+    p.stairs(27, 5, 17, "stone_bricks", "south", half="top")
+    p.set(27, 6, 16, "minecraft:chiseled_stone_bricks")
+    p.clear((25, 2, 17, 25, 3, 17))                          # a way round the fallen vault
+    p.wall_torch(29, 3, 16, "south")
+    for x, y, z in ((x0 + 1, 8, z0 + 2), (x1 - 1, 8, z1 - 1), (x0, 8, z1), (x1, 7, z0 + 3)):
+        _web(p, x, y, z)
 
 
 # ------------------------------------------------------------------ age

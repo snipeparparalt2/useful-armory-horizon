@@ -8,7 +8,7 @@ Plan (x east, z south; one piece, 25 x 16 x 25):
        |   + stair     |   gold dais, brute spawner| (bars)   |
        |   barracks ^  |   balcony over the door   | armory ^ |   (^ = gallery floor above)
        |------------- hall facade, lava channels, fences ---------|
-       |   hoglin pen  |   YARD (covered), piglin  | stores,  |
+       |   hoglin pen  |   YARD (covered), altar,  | stores,  |
        |               |   spawner on the path     | cookfire |
     SW turret ------ gate (portcullis) between two towers ------ SE turret
                               landing
@@ -370,6 +370,12 @@ def _yard(p):
     for x in (10, 14):
         p.set(x, 2, 15, GILDED)
         _campfire(p, x, 3, 15)
+    # the gilded altar (Batch C) between the braziers: a gold block on polished blackstone,
+    # stepped on all four sides; a souled nether star used on the gold raises the pigman king
+    p.set(GX, 2, 15, "minecraft:polished_blackstone")
+    p.set(GX, 3, 15, GOLD)
+    for x, z, f in ((GX - 1, 15, "east"), (GX + 1, 15, "west"), (GX, 14, "south"), (GX, 16, "north")):
+        p.stairs(x, 2, z, "polished_blackstone", f)
     _hoglin_pen(p)
     _stores(p)
     _yard_walls(p)

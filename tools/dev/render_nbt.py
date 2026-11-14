@@ -73,6 +73,10 @@ COLOURS = {
     "aquiteore": (60, 220, 190), "deepslate_aquite_ore": (50, 180, 160), "colosifiteore": (205, 135, 60),
     "deepslate_colosifite_ore": (165, 105, 50), "shadowore": (110, 90, 220), "deepslate_shadow_ore": (100, 80, 200),
     "colosfiteblock": (240, 140, 25), "shadowblock": (40, 30, 80), "ultimateblock": (230, 60, 200),
+    "shadow_bricks": (52, 50, 74), "cracked_shadow_bricks": (44, 42, 62), "mossy_shadow_bricks": (52, 74, 54),
+    "chiseled_shadow_bricks": (66, 64, 92), "shadow_rune_bricks": (150, 100, 245), "shadow_rune_pillar": (130, 90, 230),
+    "soul_cage": (95, 216, 207), "bone_pile": (226, 214, 182), "shackles": (90, 94, 104), "sealed_door": (120, 60, 200),
+    "waystone": (60, 200, 200),
 }
 DYE = {"white": (234, 236, 236), "orange": (240, 118, 20), "magenta": (190, 70, 180), "light_blue": (58, 175, 217),
        "yellow": (248, 198, 40), "lime": (112, 185, 26), "pink": (237, 141, 172), "gray": (62, 68, 72),

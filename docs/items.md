@@ -168,11 +168,12 @@ Attack damage and speed are the modifiers on top of the player's base (1 damage,
 | Backpack | `backpack_medium` |  |  |  |  |  |  | Carries 18 stacks |
 | Small backpack | `backpack_small` |  |  |  |  |  |  | Carries 9 stacks |
 | Bloddy rotten flesh | `bloddyrottenflesh` |  |  |  |  |  |  | ew |
+| Citadel key | `citadel_key` |  |  |  |  |  |  | The shadow citadel's jailer kept it. / It opens the sealed gate. |
 | Cracked soul gem | `cracked_soul_gem` |  |  |  |  |  |  | Something is still moving inside it |
 | Diamond stick | `diamondstick` |  |  |  |  |  |  | wow expensive why would you make this? |
 | enchanted Magma | `emagma` |  |  |  |  |  |  | wow thats useful |
 | glowing rotten flesh | `erottenflesh` |  |  |  |  |  |  | WHY IS IT GLOWING WTF???? |
-| Faded map scrap | `faded_map_scrap` |  |  |  |  |  |  | Most of the markings have worn away |
+| Faded map scrap | `faded_map_scrap` |  |  |  |  |  |  | Most of the markings have worn away / Right-click: it points to the nearest shadow citadel |
 | Forge master's hammer head | `forge_hammer_head` |  |  |  |  |  |  | Still warm |
 | Golem core | `golem_core` |  |  |  |  |  |  | Wakes an armory golem that follows and guards you |
 | magma sword | `lavasword` | 6.5 | -2.5 |  |  | 10000 |  | Sets targets on fire |
@@ -195,6 +196,12 @@ Attack damage and speed are the modifiers on top of the player's base (1 damage,
 | obsidainblade | `swordpart3` |  |  |  |  |  |  | is it jsut a obsidain blade? |
 | Tarnished ring | `tarnished_ring` |  |  |  |  |  |  | It was worth something once |
 | The nether's legacy | `thenetherlegacy` | 10 | -2.5 |  |  | 10000 |  | 50% more damage in the Nether |
+| Torn page I: The Door | `torn_page_1` |  |  |  |  |  |  | We raised the citadel below the roots / of the world, so the dead would have a / door. Each soul that passed paid the / Keeper a toll. / Page 1 of 6 |
+| Torn page II: The Toll | `torn_page_2` |  |  |  |  |  |  | The Keeper grew fond of the toll. Souls / that should have gone on were kept in / cages, to light his halls. / Page 2 of 6 |
+| Torn page III: The Jailer | `torn_page_3` |  |  |  |  |  |  | The jailer holds the only key. It sleeps / in its chains among the cells and wakes / at the sound of a living heart. / Page 3 of 6 |
+| Torn page IV: The Abyss | `torn_page_4` |  |  |  |  |  |  | We broke the bridges over the abyss so / nothing below could cross. The fire ate / the stones. It is still hungry. / Page 4 of 6 |
+| Torn page V: The Reaper | `torn_page_5` |  |  |  |  |  |  | The Keeper is no man now. He took a / scythe from the forge masters and named / himself the Reaper of the Vigil. / Page 5 of 6 |
+| Torn page VI: The Hoard | `torn_page_6` |  |  |  |  |  |  | Behind his throne lies all he took. Who / carries it out becomes the next Keeper, / or the next soul in a cage. / Page 6 of 6 |
 | Upgrade tome | `upgrade_tome` |  |  |  |  |  |  | Pays for one soul forge upgrade in place of the soul jar and the levels / The relic is still needed |
 
 ## Blocks
@@ -202,16 +209,29 @@ Attack damage and speed are the modifiers on top of the player's base (1 damage,
 | Name | Id | Based on | Hardness |
 |---|---|---|---|
 | Aquite ore | `aquiteore` | `minecraft:iron_ore` | 1.3 |
+| Bone pile | `bone_pile` | `minecraft:sea_pickle` | 0.5 |
+| Chiseled shadow bricks | `chiseled_shadow_bricks` | `minecraft:chiseled_deepslate` | 3.5 |
 | Colosfite block | `colosfiteblock` | `minecraft:iron_block` | 1 |
 | Colosifite ore | `colosifiteore` | `minecraft:iron_ore` | 2 |
+| Cracked shadow bricks | `cracked_shadow_bricks` | `minecraft:cracked_deepslate_bricks` | 3.5 |
 | Deepslate aquite ore | `deepslate_aquite_ore` | `minecraft:deepslate_iron_ore` | 2.8 |
 | Deepslate colosifite ore | `deepslate_colosifite_ore` | `minecraft:deepslate_iron_ore` | 3.5 |
 | Deepslate shadow ore | `deepslate_shadow_ore` | `minecraft:deepslate_iron_ore` | 3 |
 | Forge warden's seal | `forge_warden_seal` | `minecraft:bedrock` | -1 |
 | Jailer's seal | `jailer_seal` | `minecraft:bedrock` | -1 |
+| Mossy shadow bricks | `mossy_shadow_bricks` | `minecraft:mossy_stone_bricks` | 3.5 |
 | Reaper's seal | `reaper_seal` | `minecraft:bedrock` | -1 |
+| Sealed door | `sealed_door` | `minecraft:reinforced_deepslate` | -1 |
+| Shackles | `shackles` | `minecraft:small_amethyst_bud` | 1.5 |
+| Shadow brick slab | `shadow_brick_slab` | `minecraft:deepslate_brick_slab` | 3.5 |
+| Shadow brick stairs | `shadow_brick_stairs` | `minecraft:deepslate_brick_stairs` | 3.5 |
+| Shadow brick wall | `shadow_brick_wall` | `minecraft:deepslate_brick_wall` | 3.5 |
+| Shadow bricks | `shadow_bricks` | `minecraft:deepslate_bricks` | 3.5 |
+| Shadow rune bricks | `shadow_rune_bricks` | `minecraft:deepslate_bricks` | 3.5 |
+| Shadow rune pillar | `shadow_rune_pillar` | `minecraft:quartz_pillar` | 3.5 |
 | Shadow block | `shadowblock` | `minecraft:iron_block` | 2 |
 | Shadow ore | `shadowore` | `minecraft:iron_ore` | 1.5 |
+| Soul cage | `soul_cage` | `minecraft:soul_lantern` | 3.5 |
 | Soul forge | `soul_forge` | `minecraft:white_glazed_terracotta` | 3.5 |
 | Ultimate block | `ultimateblock` | `minecraft:iron_block` | 3 |
 | Waystone | `waystone` | `minecraft:chiseled_stone_bricks` | 3 |

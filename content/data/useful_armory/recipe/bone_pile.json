@@ -1,0 +1,15 @@
+{
+  "group": "useful_armory",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": "minecraft:bone"
+  },
+  "result": {
+    "id": "useful_armory:bone_pile",
+    "count": 1
+  }
+}
