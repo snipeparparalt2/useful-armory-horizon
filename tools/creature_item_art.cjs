@@ -10,10 +10,10 @@ function paint(name){
  function line(a,b,c,width=1){let[x,y]=a.map(Math.round),[X,Y]=b.map(Math.round),dx=Math.abs(X-x),sx=x<X?1:-1,dy=-Math.abs(Y-y),sy=y<Y?1:-1,err=dx+dy;for(;;){for(let j=0;j<width;j++)for(let i=0;i<width;i++)dot(x+i,y+j,c);if(x===X&&y===Y)break;const e=2*err;if(e>=dy){err+=dy;x+=sx;}if(e<=dx){err+=dx;y+=sy;}}}
  const tr=([u,v])=>[15.5+(u+v)*.7071,15.5+(u-v)*.7071];
  const p=(pts,c)=>polygon(pts.map(tr),c),l=(a,b,c,w=1)=>line(tr(a),tr(b),c,w);
- const dark='#20202e',wood='#573a37',woodLight='#b5845c',gold='#d3a75d',goldLight='#ffe7a0';
- const teal=['#18434e','#267787','#4eb9b6','#a1eee0','#ecfff1'];
- const violet=['#322443','#5b3d78','#9860c0','#d8a2f5','#f7dbff'];
- const green=['#344c3c','#587653','#8cb776','#cbeaa1','#f0f6c7'];
+ const dark='#10121d',wood='#663a2c',woodLight='#d59b57',gold='#ecb348',goldLight='#fff1b4';
+ const teal=['#123d50','#087f98','#25c9c5','#8cffe4','#effff7'];
+ const violet=['#2c1648','#663194','#b75ae4','#eda2ff','#fff0ff'];
+ const green=['#223f2e','#368b4d','#75cf65','#c6ff91','#f4ffce'];
  function handle(end=-15,top=5){p([[-1.5,end],[1.5,end],[1.5,top],[-1.5,top]],wood);l([-1,end+1],[-1,top],woodLight);for(let v=end+3;v<top;v+=3)l([-1,v],[1,v-1],'#322e35');p([[-2,end],[2,end],[2,end+2],[-2,end+2]],gold);l([-1,end],[-1,end+1],goldLight);}
  if(name==='reefsplitter'){
   handle(-17,7);
@@ -25,11 +25,11 @@ function paint(name){
   p([[-1,4],[1,4],[1,7],[-1,7]],gold);l([0,5],[0,6],goldLight);
  }else if(name==='cindermaul'){
   handle(-16,8);
-  p([[-9,5],[-9,11],[-6,14],[7,14],[10,11],[10,5],[7,2],[-6,2]],'#393842');
-  p([[-8,6],[-8,10],[-5,12],[7,12],[9,10],[9,6],[6,4],[-5,4]],'#625862');
-  p([[-8,7],[-8,10],[-5,12],[7,12],[9,10],[9,8],[6,10],[-5,10]],'#292b35');
-  p([[-8,5],[-6,3],[-4,3],[-4,13],[-6,13],[-8,11]],'#b7844f');
-  p([[5,3],[7,3],[9,5],[9,11],[7,13],[5,13]],'#926142');
+  p([[-9,5],[-9,11],[-6,14],[7,14],[10,11],[10,5],[7,2],[-6,2]],'#28303e');
+  p([[-8,6],[-8,10],[-5,12],[7,12],[9,10],[9,6],[6,4],[-5,4]],'#62738a');
+  p([[-8,7],[-8,10],[-5,12],[7,12],[9,10],[9,8],[6,10],[-5,10]],'#252c3b');
+  p([[-8,5],[-6,3],[-4,3],[-4,13],[-6,13],[-8,11]],'#dc9849');
+  p([[5,3],[7,3],[9,5],[9,11],[7,13],[5,13]],'#af652e');
   l([-6,4],[-6,10],'#ffe3a0');l([6,4],[6,8],'#eec278');
   p([[-2,5],[1,4],[3,6],[1,8],[2,11],[-1,10],[-1,8],[-3,7]],'#ef702e');
   l([-1,5],[0,7],'#ffe8a0');l([0,7],[-1,9],'#ffbe50');
@@ -78,10 +78,10 @@ function paint(name){
   polygon([[9,20],[9,14],[11,9],[12,8],[11,14],[12,18]],teal[3]);
   line([21,17],[24,12],teal[3]);polygon([[8,24],[13,22],[17,25],[15,28],[10,28]],'#466e77');line([10,25],[13,24],teal[4]);
  }else if(name==='furnace_heart'){
-  polygon([[6,8],[12,4],[18,5],[25,9],[27,18],[22,25],[14,28],[7,24],[4,17]],'#39343b');
-  polygon([[7,9],[12,6],[18,7],[23,11],[24,18],[20,23],[14,25],[8,22],[6,16]],'#72504a');
-  polygon([[11,9],[16,8],[21,11],[22,17],[18,23],[12,21],[9,16]],'#dc5728');
-  polygon([[14,10],[18,12],[19,16],[16,21],[12,17],[12,13]],'#ffaf3f');
+  polygon([[6,8],[12,4],[18,5],[25,9],[27,18],[22,25],[14,28],[7,24],[4,17]],'#302b39');
+  polygon([[7,9],[12,6],[18,7],[23,11],[24,18],[20,23],[14,25],[8,22],[6,16]],'#944d37');
+  polygon([[11,9],[16,8],[21,11],[22,17],[18,23],[12,21],[9,16]],'#f45b1f');
+  polygon([[14,10],[18,12],[19,16],[16,21],[12,17],[12,13]],'#ffc436');
   polygon([[15,12],[17,14],[16,18],[14,16]],'#fff1ad');
   line([7,11],[11,13],'#a38b78',2);line([20,8],[20,12],'#a38b78',2);line([6,20],[11,18],'#302c35',2);line([19,22],[23,20],'#b17c58',2);dot(9,8,'#e1b286');
  }else if(name==='veil_membrane'){
@@ -117,10 +117,10 @@ function paint(name){
   line([10,11],[12,16],'#eee2b6');line([17,14],[19,11],'#eee2b6');line([8,26],[12,22],'#e2d6ad');
   polygon([[5,25],[8,24],[10,27],[8,29],[5,28]],'#80795f');dot(7,26,'#cce2aa');
  }else throw new Error('No bespoke art for '+name);
- // A one-pixel, hue-neutral outer contour separates the sprite from inventory slots.
+ // A continuous eight-neighbour ink outline keeps diagonal edges readable at 32px.
  const snapshot=Buffer.from(pixels);
  for(let y=0;y<32;y++)for(let x=0;x<32;x++)if(!snapshot[(y*32+x)*4+3]){
-  if([[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const X=x+dx,Y=y+dy;return X>=0&&X<32&&Y>=0&&Y<32&&snapshot[(Y*32+X)*4+3];}))dot(x,y,dark);
+  if([[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]].some(([dx,dy])=>{const X=x+dx,Y=y+dy;return X>=0&&X<32&&Y>=0&&Y<32&&snapshot[(Y*32+X)*4+3];}))dot(x,y,dark);
  }
  return pixels;
 }
