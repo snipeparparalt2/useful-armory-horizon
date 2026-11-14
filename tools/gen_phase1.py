@@ -434,6 +434,9 @@ MOBS = {
                     {"minecraft:max_health": 20.0, "minecraft:movement_speed": 0.35,
                      "minecraft:attack_damage": 4.0, "minecraft:armor": 0.0},
                     [("cracked_soul_gem", 1, 1, 0.02)]),
+    # ---- Wave 2: sea and fire (mobs) ----
+    # ---- Wave 2: deep (mobs) ----
+    # ---- Wave 2: land and Nether (mobs) ----
 }
 # Batch C items the other three agents make on their own branches tonight. Loot may name them before
 # they are in this tree; drop this set once the branches are merged, so the check covers them again.
@@ -741,6 +744,10 @@ def main():
     # ---- Batch C: citadel, door and map scrap ----
     import gen_batchc_citadel
     gen_batchc_citadel.main()
+    # ---- Wave 2: spawn rules ----
+    # ---- Wave 2: sea and fire ----
+    # ---- Wave 2: deep ----
+    # ---- Wave 2: land and Nether ----
     for name, count in made.items():
         print(f"structure {name}: {count} blocks")
     print(f"{len(RELICS)} relics, {len(DEEPSLATE_ORES)} deepslate ores, {len(MOBS)} mob types, "

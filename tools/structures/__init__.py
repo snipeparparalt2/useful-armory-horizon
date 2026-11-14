@@ -32,6 +32,9 @@ PLACE keys (see tools/structures/crypt.py for a jigsaw example):
 from . import (aquite_shrine, armory_blacksmith, bandit_fort, colosifite_watchtower, crypt,
                forgotten_armory, infested_mine, miners_cache, pigman_outpost, ruined_forge,
                shadow_citadel, shadow_vault, wanderers_camp)
+# ---- Wave 2: sea and fire (imports) ----
+# ---- Wave 2: deep (imports) ----
+# ---- Wave 2: land and Nether (imports) ----
 
 MODULES = [
     ruined_forge,
@@ -47,6 +50,9 @@ MODULES = [
     infested_mine,
     crypt,
     shadow_citadel,
+    # ---- Wave 2: sea and fire ----
+    # ---- Wave 2: deep ----
+    # ---- Wave 2: land and Nether ----
 ]
 
 

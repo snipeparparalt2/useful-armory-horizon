@@ -154,6 +154,9 @@ BOSSES = {
                "phases": [{"below": 0.66, "summon": {"kind": "shade", "count": 3}},
                           {"below": 0.33, "speed": 0.3}]},
     "citadel_jailer": {"color": "white", "experience": 20},
+    # ---- Wave 2: sea and fire (bosses) ----
+    # ---- Wave 2: deep (bosses) ----
+    # ---- Wave 2: land and Nether (bosses) ----
 }
 # Seal block -> the boss it holds. A player within 10 blocks raises it; the seal becomes plain stone.
 SEALS = {"forge_warden_seal": "forge_warden", "reaper_seal": "reaper", "jailer_seal": "citadel_jailer"}
@@ -374,6 +377,10 @@ def build():
         "structure_finders": [{"items": ids("faded_map_scrap"), "structure": f"{NS}:shadow_citadel",
                                "name": "The citadel", "radius": 32, "cooldown_seconds": 3,
                                "not_found": "The markings lead nowhere you can reach"}],
+        # ---- Wave 2: spawn rules and fixes ----
+        # ---- Wave 2: sea and fire ----
+        # ---- Wave 2: deep ----
+        # ---- Wave 2: land and Nether ----
     }
 
 
