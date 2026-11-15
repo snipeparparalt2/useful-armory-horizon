@@ -226,6 +226,54 @@
       "rig": "zombie",
       "texture": "useful_armory:entity/vault_guardian/vault_guardian",
       "emissive": "useful_armory:entity/vault_guardian/vault_guardian_e"
+    },
+    {
+      "kind": "useful_armory:aquite_reefclaw",
+      "rig": "custom",
+      "model": "data/useful_armory/models/entity/aquite_reefclaw.json",
+      "texture": "useful_armory:entity/aquite_reefclaw/aquite_reefclaw",
+      "emissive": "useful_armory:entity/aquite_reefclaw/aquite_reefclaw_e",
+      "scale": 0.8
+    },
+    {
+      "kind": "useful_armory:cinderback",
+      "rig": "custom",
+      "model": "data/useful_armory/models/entity/cinderback.json",
+      "texture": "useful_armory:entity/cinderback/cinderback",
+      "emissive": "useful_armory:entity/cinderback/cinderback_e",
+      "scale": 0.8
+    },
+    {
+      "kind": "useful_armory:veilray",
+      "rig": "custom",
+      "model": "data/useful_armory/models/entity/veilray.json",
+      "texture": "useful_armory:entity/veilray/veilray",
+      "emissive": "useful_armory:entity/veilray/veilray_e",
+      "scale": 0.8
+    },
+    {
+      "kind": "useful_armory:prismwing",
+      "rig": "custom",
+      "model": "data/useful_armory/models/entity/prismwing.json",
+      "texture": "useful_armory:entity/prismwing/prismwing",
+      "emissive": "useful_armory:entity/prismwing/prismwing_e",
+      "scale": 0.8
+    },
+    {
+      "kind": "useful_armory:ruincoil",
+      "rig": "custom",
+      "model": "data/useful_armory/models/entity/ruincoil.json",
+      "texture": "useful_armory:entity/ruincoil/ruincoil",
+      "emissive": "useful_armory:entity/ruincoil/ruincoil_e",
+      "scale": 0.8
+    },
+    {
+      "kind": "useful_armory:hollowhart",
+      "rig": "custom",
+      "model": "data/useful_armory/models/entity/hollowhart.json",
+      "texture": "useful_armory:entity/hollowhart/hollowhart",
+      "emissive": "useful_armory:entity/hollowhart/hollowhart_e",
+      "scale": 0.85
     }
   ],
   "mob_rules": [
@@ -300,6 +348,74 @@
       "kind": "useful_armory:vault_guardian",
       "no_conversion": true,
       "no_sunburn": true
+    },
+    {
+      "kind": "useful_armory:aquite_reefclaw",
+      "no_conversion": true,
+      "no_sunburn": true,
+      "behavior": "hunter",
+      "dimensions": [
+        1.3,
+        1.1
+      ]
+    },
+    {
+      "kind": "useful_armory:cinderback",
+      "no_conversion": true,
+      "no_sunburn": true,
+      "behavior": "hunter",
+      "dimensions": [
+        1.3,
+        1.1
+      ],
+      "fire_proof": true
+    },
+    {
+      "kind": "useful_armory:veilray",
+      "no_conversion": true,
+      "no_sunburn": true,
+      "behavior": "flying",
+      "dimensions": [
+        1.3,
+        0.7
+      ]
+    },
+    {
+      "kind": "useful_armory:prismwing",
+      "no_conversion": true,
+      "no_sunburn": true,
+      "behavior": "flying",
+      "dimensions": [
+        1.3,
+        0.7
+      ]
+    },
+    {
+      "kind": "useful_armory:ruincoil",
+      "no_conversion": true,
+      "no_sunburn": true,
+      "behavior": "hunter",
+      "dimensions": [
+        1.2,
+        0.6
+      ],
+      "on_hit": [
+        {
+          "effect": "minecraft:slowness",
+          "ticks": 40,
+          "amplifier": 0
+        }
+      ]
+    },
+    {
+      "kind": "useful_armory:hollowhart",
+      "no_conversion": true,
+      "no_sunburn": true,
+      "behavior": "neutral",
+      "dimensions": [
+        0.8,
+        1.9
+      ]
     }
   ],
   "mob_sounds": [
@@ -326,8 +442,8 @@
       "heal_with": [
         "minecraft:iron_ingot"
       ],
-      "heal": 15.0,
-      "attack_damage": 10.0
+      "heal": 15,
+      "attack_damage": 10
     },
     {
       "kind": "useful_armory:shadow_hound",
@@ -340,8 +456,8 @@
         "useful_armory:bloddyrottenflesh",
         "minecraft:rotten_flesh"
       ],
-      "heal": 6.0,
-      "attack_damage": 5.0
+      "heal": 6,
+      "attack_damage": 5
     }
   ],
   "mob_variants": [
@@ -466,7 +582,7 @@
       "no_fall_damage": true,
       "regen": {
         "every_ticks": 80,
-        "health": 1.0
+        "health": 1
       }
     }
   ],
@@ -540,7 +656,7 @@
         "useful_armory:shadowdagger"
       ],
       "setting": "weapon_effects",
-      "backstab": 2.0
+      "backstab": 2
     },
     {
       "items": [
@@ -569,7 +685,7 @@
         "useful_armory:souleater"
       ],
       "setting": "weapon_effects",
-      "heal_on_kill": 2.0
+      "heal_on_kill": 2
     },
     {
       "items": [
@@ -603,6 +719,22 @@
       ],
       "setting": "weapon_effects",
       "heads": true
+    },
+    {
+      "items": [
+        "useful_armory:cindermaul"
+      ],
+      "fire_ticks": 60,
+      "splash": {
+        "radius": 1.5,
+        "share": 0.25
+      }
+    },
+    {
+      "items": [
+        "useful_armory:veilblade"
+      ],
+      "backstab": 1.5
     }
   ],
   "backpacks": [
@@ -674,7 +806,7 @@
         },
         {
           "attribute": "minecraft:oxygen_bonus",
-          "amount": 1.0,
+          "amount": 1,
           "operation": "add_value"
         }
       ],
@@ -700,7 +832,7 @@
       "modifiers": [
         {
           "attribute": "minecraft:max_health",
-          "amount": 4.0,
+          "amount": 4,
           "operation": "add_value"
         }
       ],
@@ -764,7 +896,7 @@
       "modifiers": [
         {
           "attribute": "minecraft:luck",
-          "amount": 2.0,
+          "amount": 2,
           "operation": "add_value"
         }
       ],
@@ -927,7 +1059,7 @@
         "kinds": [
           "weapons"
         ],
-        "amount": 2.0
+        "amount": 2
       },
       {
         "name": "reinforced",

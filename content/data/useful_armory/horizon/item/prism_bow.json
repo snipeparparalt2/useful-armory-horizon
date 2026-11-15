@@ -1,0 +1,12 @@
+{
+  "template": "minecraft:bow",
+  "components": {
+    "minecraft:item_model": "useful_armory:prism_bow",
+    "minecraft:item_name": {
+      "translate": "item.useful_armory.prism_bow"
+    },
+    "!minecraft:cooking_fuel": {},
+    "!minecraft:repairable": {},
+    "minecraft:max_damage": 700
+  }
+}

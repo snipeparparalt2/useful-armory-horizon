@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "useful_armory",
+  "pattern": [
+    " DD",
+    " MD",
+    "S  "
+  ],
+  "key": {
+    "D": "useful_armory:furnace_heart",
+    "M": "useful_armory:colosifiteingot",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "useful_armory:cindermaul",
+    "count": 1
+  }
+}

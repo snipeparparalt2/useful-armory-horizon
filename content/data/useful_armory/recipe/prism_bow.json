@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "useful_armory",
+  "pattern": [
+    " DS",
+    "D S",
+    " DS"
+  ],
+  "key": {
+    "D": "useful_armory:prismatic_wing_shard",
+    "S": "minecraft:string"
+  },
+  "result": {
+    "id": "useful_armory:prism_bow",
+    "count": 1
+  }
+}

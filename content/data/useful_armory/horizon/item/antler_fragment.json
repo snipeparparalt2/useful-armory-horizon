@@ -1,0 +1,11 @@
+{
+  "template": "minecraft:amethyst_shard",
+  "components": {
+    "minecraft:item_model": "useful_armory:antler_fragment",
+    "minecraft:item_name": {
+      "translate": "item.useful_armory.antler_fragment"
+    },
+    "!minecraft:cooking_fuel": {},
+    "!minecraft:repairable": {}
+  }
+}

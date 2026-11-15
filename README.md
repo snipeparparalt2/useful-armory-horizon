@@ -17,6 +17,7 @@
 <p align="center">
   <a href="../../releases">Releases</a> ·
   <a href="docs/items.md">Every item and its stats</a> ·
+  <a href="docs/CREATURES.md">Custom creature preview and testing</a> ·
   <a href="docs/ROADMAP.md">Roadmap</a> ·
   <a href="docs/SCREENSHOTS.md">Screenshots</a> ·
   <a href="../../issues/new/choose">Report a bug</a>
