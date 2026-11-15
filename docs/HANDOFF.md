@@ -311,6 +311,11 @@ a player's own action. Single player runs an integrated server, so all of it wor
 **Planned with the owner 2026-11-13 as Batch C: `docs/design/batch-c.md`** holds his answers
 (costs, relics, numbers, the soul pool, bosses, the citadel and its extras), the defaults chosen
 for the rest, the shared ids, and who builds what. It overrides the older notes below.
+**State 2026-11-14:** Batch C (forge, souls, bosses, citadel), the v1 damage-hook fix and the six
+custom creatures (`docs/CREATURES.md`) are merged and shipped as `v0.1.7-pre.6` here and
+`v0.1.0-pre.6` in the library, not play-tested. Wave 2 (`docs/design/wave-2.md`) is in progress on
+branches `wave2-*`. On Windows run every Python generator with `PYTHONUTF8=1`, or the lang file's
+`§` is corrupted.
 **This PC (2026-11-13):** checks run with the launcher's own Rust toolchain through
 `work/useful-armory-port/.batchc/` (see that file's "Checking"). The retexturing pass another
 agent made was never bundled to the PC or pushed; it is lost unless that chat still has it.
