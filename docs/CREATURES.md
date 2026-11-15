@@ -22,8 +22,8 @@ Spawn entries cover beaches for Reefclaw, badlands and Nether wastes for Cinderb
 ## Install and test
 
 1. Back up your worlds and test in a spare world.
-2. Replace the old Useful Armory file in `horizon-mods` with `useful_armory-0.1.7-creatures.1.hmod`. Keep only one version installed.
-3. Replace the old Armory Lib file in `horizon-native-mods` with `armory_lib-0.1.0-creatures.1.hnmod` and rebuild Horizon's native build.
+2. Replace the old Useful Armory file in `horizon-mods` with `useful_armory-0.1.7.hmod`. Keep only one version installed.
+3. Replace the old Armory Lib file in `horizon-native-mods` with `armory_lib-0.1.0.hnmod` and rebuild Horizon's native build.
 4. Use that native build. No extra glow library or texture pack is needed.
 
 Do not put the `.hmod` in `horizon-native-mods`: it intentionally has no `horizon-native.json`. The `.hnmod` contains that native manifest at its root.

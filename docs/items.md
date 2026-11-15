@@ -164,29 +164,39 @@ Attack damage and speed are the modifiers on top of the player's base (1 damage,
 | Name | Id | Attack damage | Attack speed | Armour | Toughness | Durability | Mining speed | Tooltip |
 |---|---|---|---|---|---|---|---|---|
 | Ancient hilt | `ancient_hilt` |  |  |  |  |  |  | The blade is long gone |
+| Antler Fragment | `antler_fragment` |  |  |  |  |  |  |  |
 | Large backpack | `backpack_large` |  |  |  |  |  |  | Carries 27 stacks |
 | Backpack | `backpack_medium` |  |  |  |  |  |  | Carries 18 stacks |
 | Small backpack | `backpack_small` |  |  |  |  |  |  | Carries 9 stacks |
 | Bloddy rotten flesh | `bloddyrottenflesh` |  |  |  |  |  |  | ew |
+| Briar Staff | `briar_staff` | 4 | -2.7 |  |  | 900 |  |  |
+| Cindermaul | `cindermaul` | 9 | -3.4 |  |  | 900 |  |  |
 | Citadel key | `citadel_key` |  |  |  |  |  |  | The shadow citadel's jailer kept it. / It opens the sealed gate. |
+| Coil Spear | `coil_spear` | 6 | -2.7 |  |  | 900 |  |  |
 | Cracked soul gem | `cracked_soul_gem` |  |  |  |  |  |  | Something is still moving inside it |
 | Diamond stick | `diamondstick` |  |  |  |  |  |  | wow expensive why would you make this? |
 | enchanted Magma | `emagma` |  |  |  |  |  |  | wow thats useful |
 | glowing rotten flesh | `erottenflesh` |  |  |  |  |  |  | WHY IS IT GLOWING WTF???? |
 | Faded map scrap | `faded_map_scrap` |  |  |  |  |  |  | Most of the markings have worn away / Right-click: it points to the nearest shadow citadel |
 | Forge master's hammer head | `forge_hammer_head` |  |  |  |  |  |  | Still warm |
+| Furnace Heart | `furnace_heart` |  |  |  |  |  |  |  |
 | Golem core | `golem_core` |  |  |  |  |  |  | Wakes an armory golem that follows and guards you |
+| Heartwood Core | `heartwood_core` |  |  |  |  |  |  |  |
 | magma sword | `lavasword` | 6.5 | -2.5 |  |  | 10000 |  | Sets targets on fire |
 | Long stick | `longstick` |  |  |  |  |  |  | used for weapons that need a longer handle |
 | Phantom blade | `phantom_blade` | 8 | -2.4 |  |  | 2031 |  | Each hit spends a soul from your pool for 4 more damage |
 | Pigman sword | `pigmansword` | 7.5 | -3 |  |  | 10000 |  | 50% more damage to piglins and hoglins |
+| Prism Bow | `prism_bow` |  |  |  |  | 700 |  |  |
+| Prismatic Wing Shard | `prismatic_wing_shard` |  |  |  |  |  |  |  |
 | Reaper's boots | `reaper_boots` |  |  | 3 | 2 | 429 |  | Full set: 2 souls a kill, and wither can't harm you |
 | Reaper's hood | `reaper_hood` |  |  | 3 | 2 | 363 |  | Full set: 2 souls a kill, and wither can't harm you |
 | Reaper's leggings | `reaper_leggings` |  |  | 6 | 2 | 495 |  | Full set: 2 souls a kill, and wither can't harm you |
 | Reaper's robe | `reaper_robe` |  |  | 8 | 2 | 528 |  | Full set: 2 souls a kill, and wither can't harm you |
 | Reaper scythe | `reaperscyth` | 5 | -3 |  |  | 1000 | 8 | Harvests crops 5 x 5; kills may drop heads |
 | Recall charm | `recall_charm` |  |  |  |  |  |  | Takes you to your bed, or the waystone you bind it to (sneak-use on one). Costs 1 level |
+| Reefsplitter | `reefsplitter` | 6 | -2.7 |  |  | 900 |  |  |
 | Ring of luck | `ring_of_luck` |  |  |  |  |  |  | The tarnished ring, made whole again / Wear it in a trinket slot (G) or hold it in your off hand |
+| Runed Vertebra | `runed_vertebra` |  |  |  |  |  |  |  |
 | Soul jar | `soul_jar` |  |  |  |  |  |  | Fills with the souls of 50 creatures you slay. Keep it in your hotbar |
 | Full soul jar | `soul_jar_full` |  |  |  |  |  |  | Souls for the soul forge |
 | Soul eater | `souleater` | 12 | -2 |  |  | 100000 |  | Heals a heart on each kill |
@@ -196,6 +206,7 @@ Attack damage and speed are the modifiers on top of the player's base (1 damage,
 | obsidainblade | `swordpart3` |  |  |  |  |  |  | is it jsut a obsidain blade? |
 | Tarnished ring | `tarnished_ring` |  |  |  |  |  |  | It was worth something once |
 | The nether's legacy | `thenetherlegacy` | 10 | -2.5 |  |  | 10000 |  | 50% more damage in the Nether |
+| Tidal Pincer | `tidal_pincer` |  |  |  |  |  |  |  |
 | Torn page I: The Door | `torn_page_1` |  |  |  |  |  |  | We raised the citadel below the roots / of the world, so the dead would have a / door. Each soul that passed paid the / Keeper a toll. / Page 1 of 6 |
 | Torn page II: The Toll | `torn_page_2` |  |  |  |  |  |  | The Keeper grew fond of the toll. Souls / that should have gone on were kept in / cages, to light his halls. / Page 2 of 6 |
 | Torn page III: The Jailer | `torn_page_3` |  |  |  |  |  |  | The jailer holds the only key. It sleeps / in its chains among the cells and wakes / at the sound of a living heart. / Page 3 of 6 |
@@ -203,6 +214,8 @@ Attack damage and speed are the modifiers on top of the player's base (1 damage,
 | Torn page V: The Reaper | `torn_page_5` |  |  |  |  |  |  | The Keeper is no man now. He took a / scythe from the forge masters and named / himself the Reaper of the Vigil. / Page 5 of 6 |
 | Torn page VI: The Hoard | `torn_page_6` |  |  |  |  |  |  | Behind his throne lies all he took. Who / carries it out becomes the next Keeper, / or the next soul in a cage. / Page 6 of 6 |
 | Upgrade tome | `upgrade_tome` |  |  |  |  |  |  | Pays for one soul forge upgrade in place of the soul jar and the levels / The relic is still needed |
+| Veil Membrane | `veil_membrane` |  |  |  |  |  |  |  |
+| Veilblade | `veilblade` | 6 | -2.7 |  |  | 900 |  |  |
 
 ## Blocks
 

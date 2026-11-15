@@ -442,8 +442,8 @@
       "heal_with": [
         "minecraft:iron_ingot"
       ],
-      "heal": 15,
-      "attack_damage": 10
+      "heal": 15.0,
+      "attack_damage": 10.0
     },
     {
       "kind": "useful_armory:shadow_hound",
@@ -456,8 +456,8 @@
         "useful_armory:bloddyrottenflesh",
         "minecraft:rotten_flesh"
       ],
-      "heal": 6,
-      "attack_damage": 5
+      "heal": 6.0,
+      "attack_damage": 5.0
     }
   ],
   "mob_variants": [
@@ -582,7 +582,7 @@
       "no_fall_damage": true,
       "regen": {
         "every_ticks": 80,
-        "health": 1
+        "health": 1.0
       }
     }
   ],
@@ -656,7 +656,7 @@
         "useful_armory:shadowdagger"
       ],
       "setting": "weapon_effects",
-      "backstab": 2
+      "backstab": 2.0
     },
     {
       "items": [
@@ -685,7 +685,7 @@
         "useful_armory:souleater"
       ],
       "setting": "weapon_effects",
-      "heal_on_kill": 2
+      "heal_on_kill": 2.0
     },
     {
       "items": [
@@ -806,7 +806,7 @@
         },
         {
           "attribute": "minecraft:oxygen_bonus",
-          "amount": 1,
+          "amount": 1.0,
           "operation": "add_value"
         }
       ],
@@ -832,7 +832,7 @@
       "modifiers": [
         {
           "attribute": "minecraft:max_health",
-          "amount": 4,
+          "amount": 4.0,
           "operation": "add_value"
         }
       ],
@@ -896,7 +896,7 @@
       "modifiers": [
         {
           "attribute": "minecraft:luck",
-          "amount": 2,
+          "amount": 2.0,
           "operation": "add_value"
         }
       ],
@@ -1059,7 +1059,7 @@
         "kinds": [
           "weapons"
         ],
-        "amount": 2
+        "amount": 2.0
       },
       {
         "name": "reinforced",
